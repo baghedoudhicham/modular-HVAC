@@ -1,4 +1,4 @@
-# Roomtone — Modular HVAC / Astro
+# Atmos — Modular HVAC / Astro
 
 An independent, modular **Astro static website** for a fictional U.S. residential HVAC contractor. It uses a custom home-weather-station visual language with an original illustrated airflow cutaway. The Kondra Concept B thread is a **craft reference**, not a source of branding or copy. The existing Air Care project is separate.
 
