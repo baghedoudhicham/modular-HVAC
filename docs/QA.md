@@ -13,3 +13,7 @@
 The source-level contract tests now cover service-to-contact URL propagation, warm/cold/uneven/replacement selector context, demo disclosure, dual repair pathways, and request-type validation. The environment cannot reach the npm registry to install Astro dependencies; production build, Astro typecheck and screenshot/browser QA remain **unverified** until the CI runner or a networked workstation runs them.
 
 No hosting configuration or deployment command is included.
+
+### GitHub CI finding and repair
+
+First PR workflow installed dependencies successfully and ran 13 Node tests, then `astro check` failed because `src/pages/services/index.astro` used `../` relative imports rather than `../../`. Corrected both imports and added a deterministic file-resolution regression test. Re-run Astro check/build in CI before approval; do not infer build success from Node tests.

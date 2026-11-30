@@ -19,3 +19,13 @@ test('no legacy html or service query links in site source',async()=>{for(const 
 test('service guide calls to action retain service context',()=>{for(const service of services){const html=serviceDetail(service);assert.match(html,new RegExp(`\\?service=${service.id}`));assert.match(html,/#request/);}assert.match(serviceDetail(services.find(s=>s.id==='replacement')),/intent=estimate/);});
 test('contact demo is explicit about privacy and does not pretend to dispatch',async()=>{const { contactPage, heatingCooling }=await import('../src/lib/templates.js');const form=contactPage();assert.match(form,/nothing is sent to a contractor/i);assert.match(form,/browser may retain autofill/i);assert.match(form,/request-type/);assert.match(form,/id="request"/);assert.match(heatingCooling(),/services\/heating/);assert.match(heatingCooling(),/services\/cooling/);});
 test('data contract and URLs are stable for reuse without a CMS',()=>{for(const service of services){assert.match(service.id,/^[a-z]+(?:-[a-z]+)*$/);assert.ok(service.description.length>=35);for(const key of ['symptoms','scope','safeSteps'])assert.ok(service[key].length>=3);}assert.equal(contactHref(),'/contact/#request');assert.match(contactHref({service:'cooling',concern:'warm',intent:'repair'}),/^\/contact\/\?service=cooling&concern=warm&intent=repair#request$/);});
+
+test('nested Astro pages import existing local files', async()=>{
+  const { access }=await import('node:fs/promises');
+  for(const file of ['../src/pages/index.astro','../src/pages/about.astro','../src/pages/areas.astro','../src/pages/contact.astro','../src/pages/heating-cooling.astro','../src/pages/services/index.astro','../src/pages/services/[slug].astro','../src/components/ServiceOverview.astro']){
+    const text=await read(file);
+    for(const match of text.matchAll(/from ['"](\.[^'"]+)['"]/g)){
+      await assert.doesNotReject(access(new URL(match[1],new URL(file,import.meta.url))),`${file} cannot resolve ${match[1]}`);
+    }
+  }
+});
