@@ -1,6 +1,6 @@
 # Astro implementation, CMS boundaries and launch gates
 
-**Decision**: Astro static-site generation is the canonical implementation for Roomtone. The earlier WordPress theme blueprint is superseded. Do not ship the WordPress starter as part of this project. If editors later require a CMS, integrate an Astro-compatible headless CMS and preserve the existing route/content contracts.
+**Decision**: Astro static-site generation is the canonical implementation for Atmos. The earlier WordPress theme blueprint is superseded. Do not ship the WordPress starter as part of this project. If editors later require a CMS, integrate an Astro-compatible headless CMS and preserve the existing route/content contracts.
 
 ## Why Astro
 
@@ -26,3 +26,20 @@
 ## No assumptions
 
 No invented company, reviews, prices, service radius, equipment measurements, financing, warranties, savings, permits or appointment confirmations. Regulatory content must be location- and date-reviewed.
+
+## Structured content contract (no CMS yet)
+
+Author the site in `src/lib/content.js` until a real editor or workflow requires more. Each service record needs a stable slug (`id`), title, description, marker, motif, three homeowner observations, three illustrative professional-visit steps and three safe owner actions. The page template and directory both read the same records. Do not generate thin location pages. `brand` fields stay null or empty until verified. The comfort guide has four authored choices with separate informational and contact URLs; the contact route only accepts predefined service and request-type choices.
+
+For a real deployment, provide a server-side form provider, spam protection, consent handling, localization of safety language, company-specific services and actual appointment confirmation. The example contact form deliberately has no persistence, analytics or transport. Its name/email/ZIP inputs are for demonstrating validation using fictional values, not collecting leads. Browser autofill behavior belongs to the visitor's own browser.
+
+## Journey review, November 30, 2026
+
+- Home comfort selector → informational guide **or** context-aware request preview.
+- Heating/cooling repair path → both heating and cooling guides, not a cooling-only dead end.
+- Service directory → individual service guide → matching contact topic and appropriate estimate/maintenance intent.
+- Room-by-room concern → preselected unspecific service plus repair intent and context message.
+- About/areas → accurate explanatory sections and contact preview; actual credentials and coverage remain unverified.
+- Demo form → required type and acknowledgement; invalid state receives focus and status; completing the preview confirms no submission, dispatch or booking.
+
+Remaining manual gates: Astro install/build on a networked runner, responsive visual/browser tests at 1440/834/390/320px, keyboard and assistive-technology testing, plus approved real-provider content. Do not deploy by default.
