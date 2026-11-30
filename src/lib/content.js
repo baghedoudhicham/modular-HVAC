@@ -1,6 +1,6 @@
 /** Single source of truth for CMS-bound prototype content. Business facts require verification. */
 export const brand = {
-  name: 'Roomtone',
+  name: 'Atmos',
   descriptor: 'Home climate care',
   tag: 'A calmer kind of comfort service',
   phone: null,
@@ -33,9 +33,18 @@ export const services = [
   { id: 'replacement', number: '06', title: 'System replacement', kicker: 'A bigger decision, made clearer', description: 'Move from uncertainty to an informed equipment conversation without an instant online diagnosis.', marker: 'PLANNING / NEXT CHAPTER', motif: 'house', symptoms: ['Comparing repair and replacement', 'Planning a home renovation', 'Need to understand equipment choices'], scope: ['Discuss home comfort priorities', 'Arrange in-home evaluation and load calculation', 'Review proposed equipment and installation approach'], safeSteps: ['Gather any existing system model information', 'Write down room-by-room comfort concerns', 'Ask about airflow, sizing, and installation quality'] },
 ];
 
+/** Build an information-first, demo-only intake URL from authored service context. */
+export function contactHref({service='', concern='', intent=''}={}) {
+  const query = new URLSearchParams();
+  if (service) query.set('service', service);
+  if (concern) query.set('concern', concern);
+  if (intent) query.set('intent', intent);
+  return `/contact/${query.size ? `?${query}` : ''}#request`;
+}
+
 export const routes = {
-  warm: { title: 'It feels too warm.', eyebrow: 'COOLING PATH', explanation: 'Start with the cooling page. It explains common observations and what a professional assessment might involve.', href: '/services/cooling/', link: 'Explore cooling' },
-  cold: { title: 'It feels too cold.', eyebrow: 'HEATING PATH', explanation: 'Get a plain-language overview of heating concerns and how an assessment is usually arranged.', href: '/services/heating/', link: 'Explore heating' },
-  uneven: { title: 'Every room feels different.', eyebrow: 'COMFORT PATH', explanation: 'Uneven comfort can have several causes. Record which rooms are affected and ask a professional to assess the system.', href: '/heating-cooling/#uneven-comfort', link: 'Understand uneven comfort' },
-  replace: { title: 'We may need a new system.', eyebrow: 'PLANNING PATH', explanation: 'Explore the considerations behind repair versus replacement, including professional sizing and installation.', href: '/services/replacement/', link: 'Explore replacement' },
+  warm: { service: 'cooling', concern: 'warm', intent: 'repair', contactHref: contactHref({service:'cooling', concern:'warm', intent:'repair'}), title: 'It feels too warm.', eyebrow: 'COOLING PATH', explanation: 'Start with the cooling page. It explains common observations and what a professional assessment might involve.', href: '/services/cooling/', link: 'Explore cooling' },
+  cold: { service: 'heating', concern: 'cold', intent: 'repair', contactHref: contactHref({service:'heating', concern:'cold', intent:'repair'}), title: 'It feels too cold.', eyebrow: 'HEATING PATH', explanation: 'Get a plain-language overview of heating concerns and how an assessment is usually arranged.', href: '/services/heating/', link: 'Explore heating' },
+  uneven: { service: 'unsure', concern: 'uneven', intent: 'repair', contactHref: contactHref({service:'unsure', concern:'uneven', intent:'repair'}), title: 'Every room feels different.', eyebrow: 'COMFORT PATH', explanation: 'Uneven comfort can have several causes. Record which rooms are affected and ask a professional to assess the system.', href: '/heating-cooling/#uneven-comfort', link: 'Understand uneven comfort' },
+  replace: { service: 'replacement', concern: 'replace', intent: 'estimate', contactHref: contactHref({service:'replacement', concern:'replace', intent:'estimate'}), title: 'We may need a new system.', eyebrow: 'PLANNING PATH', explanation: 'Explore the considerations behind repair versus replacement, including professional sizing and installation.', href: '/services/replacement/', link: 'Explore replacement' },
 };
