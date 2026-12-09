@@ -20,6 +20,7 @@ test('service guide calls to action retain service context',()=>{for(const servi
 test('contact demo is explicit about privacy and does not pretend to dispatch',async()=>{const { contactPage, heatingCooling }=await import('../src/lib/templates.js');const form=contactPage();assert.match(form,/nothing is sent to a contractor/i);assert.match(form,/browser may retain autofill/i);assert.match(form,/request-type/);assert.match(form,/id="request"/);assert.match(heatingCooling(),/services\/heating/);assert.match(heatingCooling(),/services\/cooling/);});
 test('data contract and URLs are stable for reuse without a CMS',()=>{for(const service of services){assert.match(service.id,/^[a-z]+(?:-[a-z]+)*$/);assert.ok(service.description.length>=35);for(const key of ['symptoms','scope','safeSteps'])assert.ok(service[key].length>=3);}assert.equal(contactHref(),'/contact/#request');assert.match(contactHref({service:'cooling',concern:'warm',intent:'repair'}),/^\/contact\/\?service=cooling&concern=warm&intent=repair#request$/);});
 
+
 test('nested Astro pages import existing local files', async()=>{
   const { access }=await import('node:fs/promises');
   for(const file of ['../src/pages/index.astro','../src/pages/about.astro','../src/pages/areas.astro','../src/pages/contact.astro','../src/pages/heating-cooling.astro','../src/pages/services/index.astro','../src/pages/services/[slug].astro','../src/components/ServiceOverview.astro']){
@@ -28,4 +29,38 @@ test('nested Astro pages import existing local files', async()=>{
       await assert.doesNotReject(access(new URL(match[1],new URL(file,import.meta.url))),`${file} cannot resolve ${match[1]}`);
     }
   }
+});
+
+
+test('portfolio intake has no native data submission or enabled action without scripts', async()=>{
+ const {contactPage,areasPage}=await import('../src/lib/templates.js');
+ const contact=contactPage();
+ const area=areasPage();
+ assert.match(contact,/<form id="contact-form"/);
+ assert.match(contact,/id="preview-request"[^>]*disabled/);
+ assert.doesNotMatch(contact, /type="submit"/);
+ assert.doesNotMatch(contact, / name="(?:name|email|zip|service|requestType|message|understand)"/);
+ assert.match(contact, /<noscript>/);
+ assert.match(area, /id="area-check" role="group"/);
+ assert.match(area, /data-area-check disabled/);
+ assert.doesNotMatch(area, /<form id="area-check"/);
+ const interactions=await read('../src/scripts/interactions.js');
+ assert.match(interactions, /previewButton\?\.addEventListener\('click'/);
+ assert.match(interactions, /contactForm\.addEventListener\('submit', e => e\.preventDefault\(\)\)/);
+ assert.match(interactions, /areaButton\.disabled = false/);
+});
+
+test('all shared preview navigation is honest about demo-only contact', async()=>{
+ const {header,footer}=await import('../src/lib/visuals.js');
+ for(const html of [header('/'),footer()]) assert.match(html, /Preview (?:a request|request)/);
+ const {serviceDetail}=await import('../src/lib/templates.js');
+ for(const service of services) assert.match(serviceDetail(service),/Preview a request/);
+});
+
+
+test('open navigation can be dismissed with Escape from the trigger',async()=>{
+ const script=await read('../src/scripts/interactions.js');
+ assert.match(script,/document\.addEventListener\('keydown'/);
+ assert.match(script,/menu && !menu\.hidden/);
+ assert.match(script,/menuBtn\?\.focus\(\)/);
 });

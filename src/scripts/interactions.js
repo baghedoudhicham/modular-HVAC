@@ -21,8 +21,11 @@ menuBtn?.addEventListener('click', () => {
     menuBtn.innerHTML = icon('close', 23);
   }
 });
-menu?.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeMenu(); menuBtn?.focus(); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu && !menu.hidden) {
+    closeMenu();
+    menuBtn?.focus();
+  }
 });
 menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 
@@ -62,8 +65,9 @@ document.querySelectorAll('[data-comfort]').forEach(button => button.addEventLis
 
 // No coverage data has been approved. Do not infer whether a ZIP is served.
 const zipForm = document.getElementById('area-check');
-zipForm?.addEventListener('submit', e => {
-  e.preventDefault();
+const areaButton = zipForm?.querySelector('[data-area-check]');
+if (areaButton) areaButton.disabled = false;
+zipForm?.querySelector('[data-area-check]')?.addEventListener('click', () => {
   const zip = zipForm.querySelector('input');
   const target = document.getElementById('area-result');
   if (!/^[0-9]{5}$/.test(zip.value.trim())) {
@@ -79,6 +83,10 @@ zipForm?.addEventListener('submit', e => {
 // The intake is a local validation demonstration: no fetch, storage, dispatch, or analytics.
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
+  const previewButton = document.getElementById('preview-request');
+  if (previewButton) previewButton.disabled = false;
+  // Defense in depth: browser navigation must never submit example details.
+  contactForm.addEventListener('submit', e => e.preventDefault());
   const params = new URLSearchParams(location.search);
   const route = Object.hasOwn(routes, params.get('concern')) ? routes[params.get('concern')] : null;
   const topicField = contactForm.querySelector('#customer-service');
@@ -103,21 +111,28 @@ if (contactForm) {
   const fields = [...contactForm.querySelectorAll('input, select, textarea')];
   for (const field of fields) {
     for (const type of ['input', 'change']) field.addEventListener(type, () => {
-      if (field.checkValidity()) field.removeAttribute('aria-invalid');
+      if (field.checkValidity()) {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
       status.textContent = '';
+      delete status.dataset.state;
     });
   }
-  contactForm.addEventListener('submit', e => {
-    e.preventDefault();
+  previewButton?.addEventListener('click', () => {
     const invalid = fields.find(field => !field.checkValidity());
     if (invalid) {
       invalid.setAttribute('aria-invalid', 'true');
+      invalid.setAttribute('aria-describedby', 'contact-status');
+      status.dataset.state = 'error';
+      const label = invalid.labels?.[0]?.textContent?.replace('*', '').trim() || 'This field';
       status.textContent = invalid.type === 'checkbox'
         ? 'Please acknowledge that this is a demo before previewing.'
-        : 'Please check the highlighted field and complete all required details using sample information.';
+        : `Please check ${label.toLowerCase()} and use sample information.`;
       invalid.focus();
       return;
     }
-    status.textContent = 'Preview complete. Nothing was submitted, saved on a server, dispatched, or scheduled. This was only a local form-validation example. Refresh or close the page to clear these entries.';
+    status.dataset.state = 'success';
+    status.textContent = 'Preview complete. Nothing was submitted, saved on a server, dispatched, or scheduled. This was only a local form-validation example.';
   });
 }
