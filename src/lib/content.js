@@ -25,8 +25,8 @@ export const nav = [
 ];
 
 export const comfortChoices = [
-  { key: 'warm', label: 'It's too warm', helper: 'The AC isn't keeping up' },
-  { key: 'cold', label: 'It's too cold', helper: 'The heating keeps falling short' },
+  { key: 'warm', label: "It's too warm", helper: "The AC isn't keeping up" },
+  { key: 'cold', label: "It's too cold", helper: 'The heating keeps falling short' },
   { key: 'uneven', label: 'Rooms feel different', helper: 'Some spaces never match the others' },
   { key: 'replace', label: 'We may need to replace it', helper: 'Planning a larger equipment change' },
 ];
