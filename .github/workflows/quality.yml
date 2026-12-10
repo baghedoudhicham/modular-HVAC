@@ -17,3 +17,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run check
       - run: npm run build
+      - name: Verify Pages-style output without publishing
+        run: |
+          GITHUB_PAGES=true npm run build
+          node scripts/rewrite-pages.mjs
+          node scripts/verify-pages-build.mjs
