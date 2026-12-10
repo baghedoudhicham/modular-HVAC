@@ -22,6 +22,8 @@ for (const name of assets) {
     'Hero asset is not a RIFF container: ' + path);
   assert.ok(bytes.subarray(8, 12).equals(webpMagic),
     'Hero asset is not WebP: ' + path);
-  console.log(path + ': ' + (bytes.byteLength / 1024).toFixed(1) + ' KiB');
+  const published = await readFile('dist/hero/' + name);
+  assert.ok(bytes.equals(published), 'Generated Astro output missing or changed hero asset: ' + name);
+  console.log(path + ': ' + (bytes.byteLength / 1024).toFixed(1) + ' KiB, copied to dist');
 }
-console.log('Four required transparent hero illustrations are present.');
+console.log('Four WebP hero illustrations are present and packaged in the Astro build.');

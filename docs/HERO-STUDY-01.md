@@ -7,7 +7,7 @@ This is a **hero-only redesign**, using the approved December 10 illustration di
 - Keep the existing house-and-airflow **logo symbol**, with slightly more balanced strokes and a simplified wordmark.
 - 3 composited illustrations, generated as transparent PNG and optimized to WebP with alpha: `atmos-house.webp`, `atmos-atmosphere.webp`, `atmos-garden.webp`; mobile house variant `atmos-house-mobile.webp`.
 - All four files belong in `public/hero/`. The generated source PNGs are preserved in the local project handoff.
-- **Connector limitation:** The GitHub app supports text commits but not binary uploads from the sandbox. The PR includes the integration and CSS; **do not merge until the four runtime images have been added to the PR branch and checked**. Without them, JS replaces the scene with the original vector house as a clearly less-polished fallback.
+- **Asset integration complete:** All four optimized WebP files are committed under `public/hero/` and verified against original binary Git object hashes. The illustrated SVG remains available as a graceful fallback when images cannot load.
 
 ## Interaction and performance
 - Small pointer and scroll depth offsets are bounded to less than 20 pixels. No looping animation and no animation when reduced motion is requested.
@@ -28,4 +28,4 @@ Check the **real layered images** at 1440, 834, 390 and 320px. Watch header/word
 
 ## Release safety gate
 
-The manual Firebase workflow now runs `scripts/verify-hero-assets.mjs` before deploying. Until all four binary assets are uploaded and confirmed to be WebP, the workflow will fail intentionally instead of publishing a broken hero. CI checks source and route correctness separately from this binary handoff.
+The manual Firebase workflow now runs `scripts/verify-hero-assets.mjs` before deploying. All four binary assets are now committed. The quality workflow and manual Firebase deploy validate each WebP source and confirm the Astro build contains identical image files before publishing.
