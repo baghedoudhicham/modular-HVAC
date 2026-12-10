@@ -33,3 +33,7 @@ No deployment is performed by CI, PR checks or these changes. All real contracto
 ## Conceptual house graphic
 
 The airflow cutaway remains the primary authored asset. A nonfunctional scale bar and simulated sensor LED were removed so the visual cannot be mistaken for live readings. The mode is still a labeled heating/cooling illustration, and the diagram retains useful room and equipment annotations.
+
+## Reusable service-page route
+
+The six `/services/[slug]/` routes now render `src/components/ServiceDetail.astro` from the same service records used by `ui/ServiceCard`. Symptom observations, professional visit illustrations, safe homeowner checks, and contextual demo-intake URLs are reused without string-template assembly. The Firebase output verifier checks each rendered page and its service-specific request context.

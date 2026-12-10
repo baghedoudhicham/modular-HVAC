@@ -10,5 +10,5 @@ export interface Service {
   symptoms: string[];
   scope: string[];
   safeSteps: string[];
-  heroLine?: string;
+  heroLine: string;
 }

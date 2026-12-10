@@ -1,0 +1,78 @@
+---
+import type { Service } from '../lib/types';
+import { contactHref } from '../lib/content.js';
+import { icon, serviceMotif } from '../lib/visuals.js';
+import SectionLabel from './ui/SectionLabel.astro';
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const requestUrl = contactHref({
+  service: service.id,
+  intent: service.id === 'replacement' ? 'estimate' : service.id === 'maintenance' ? 'maintenance' : '',
+});
+---
+<section class="subhero subhero-mint service-detail-intro" aria-labelledby="service-title">
+  <div class="container subhero-grid">
+    <div>
+      <SectionLabel text={service.kicker} />
+      <h1 id="service-title">{service.title}<br /><em>{service.heroLine}</em></h1>
+      <p>{service.description}</p>
+    </div>
+    <div class="subhero-visual">
+      <div class="detail-motif" aria-hidden="true"><Fragment set:html={serviceMotif(service.motif)} /></div>
+    </div>
+  </div>
+</section>
+<section class="detail-body" aria-label={`${service.title} guidance`}>
+  <div class="container detail-layout">
+    <aside class="detail-sidebar" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#what-you-notice">What you might notice</a>
+      <a href="#next-step">What a visit could involve</a>
+      <a href="#safe-steps">Before you reach out</a>
+      <a class="button button-primary" href={requestUrl}>Preview a request <Fragment set:html={icon('arrowUp',17)} /></a>
+    </aside>
+    <div class="detail-content">
+      <section id="what-you-notice" class="detail-block">
+        <SectionLabel text="Recognize the problem" />
+        <h2>What you might notice</h2>
+        <p>These details can help you describe the concern. They do not establish a cause.</p>
+        <ul class="observation-list">
+          {service.symptoms.map(item => <li><Fragment set:html={icon('plus',18)} /><span>{item}</span></li>)}
+        </ul>
+      </section>
+      <section id="next-step" class="detail-block">
+        <SectionLabel text="Professional assessment" />
+        <h2>What a visit could involve</h2>
+        <p>Equipment, home conditions and the provider's findings determine the actual process.</p>
+        <ol class="numbered-list">
+          {service.scope.map((item,i) => <li><span class="mono">{String(i+1).padStart(2,'0')}</span><span>{item}</span></li>)}
+        </ol>
+      </section>
+      <section id="safe-steps" class="detail-block">
+        <SectionLabel text="Before you call" />
+        <h2>Useful details to gather</h2>
+        <p>Check only what you can safely access and what the equipment manufacturer's instructions permit.</p>
+        <ul class="safe-list">
+          {service.safeSteps.map(item => <li><Fragment set:html={icon('check',17)} /><span>{item}</span></li>)}
+        </ul>
+        <div class="safety-panel">
+          <Fragment set:html={icon('shield',24)} />
+          <div><strong>Safety comes first.</strong><p>If you suspect an immediate hazard, leave the area and contact the appropriate local emergency service or utility provider. This demonstration is not an emergency service.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="end-cta end-cta-dark end-cta-editorial" aria-labelledby="service-end-title">
+  <div class="container end-cta-inner">
+    <div>
+      <h2 id="service-end-title">Start with the details you know.</h2>
+      <p>Preview the information a contractor might need for a {service.title.toLowerCase()} question. No message is sent or booking made.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="button button-citron" href={requestUrl}>Preview a request <Fragment set:html={icon('arrowUp',18)} /></a>
+      <a class="underlink" href="/services/">View other services <Fragment set:html={icon('arrow',17)} /></a>
+    </div>
+  </div>
+</section>

@@ -174,3 +174,9 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .house-panel-heading{gap:0}
 .service-tile-editorial .service-tile-top{justify-content:flex-end}
 .service-card-start{display:none}
+
+/* Data-backed service guides retain the original anatomy without faux technical badges. */
+.service-detail-intro .detail-motif{border-radius:18px 18px 80px 18px;min-height:280px}
+.service-detail-intro .module-label{margin-bottom:22px}
+.detail-body .module-label{margin-bottom:13px}
+.detail-body .detail-block h2{margin-top:0}
