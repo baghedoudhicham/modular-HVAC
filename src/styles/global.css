@@ -169,3 +169,8 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .service-tile-editorial:not(.is-featured) .service-card-start{opacity:.8}
 @media(max-width:760px){.services-house{justify-self:start;max-width:600px}}
 @media(max-width:470px){.services-hero h1,.subhero h1{font-size:clamp(3.1rem,12vw,4.7rem);overflow-wrap:break-word;text-wrap:balance}}
+
+/* Pure illustration: no invented measurement LEDs or scale bars. */
+.house-panel-heading{gap:0}
+.service-tile-editorial .service-tile-top{justify-content:flex-end}
+.service-card-start{display:none}

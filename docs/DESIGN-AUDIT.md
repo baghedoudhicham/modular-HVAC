@@ -29,3 +29,7 @@ Reviewed the user-supplied deployed homepage screenshot (December 10, 2026) and 
 5. Capture real screenshots of the final page for the portfolio case study. Approve visually before triggering the manual Firebase Hosting workflow.
 
 No deployment is performed by CI, PR checks or these changes. All real contractor details remain unverified.
+
+## Conceptual house graphic
+
+The airflow cutaway remains the primary authored asset. A nonfunctional scale bar and simulated sensor LED were removed so the visual cannot be mistaken for live readings. The mode is still a labeled heating/cooling illustration, and the diagram retains useful room and equipment annotations.
