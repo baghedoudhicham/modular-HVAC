@@ -1,0 +1,29 @@
+import { readFile, stat } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+const routes = [
+  'index.html', 'heating-cooling/index.html', 'services/index.html',
+  'areas/index.html', 'about/index.html', 'contact/index.html',
+  'services/cooling/index.html', 'services/heating/index.html',
+  'services/heat-pumps/index.html', 'services/air-quality/index.html',
+  'services/maintenance/index.html', 'services/replacement/index.html',
+];
+const config = JSON.parse(await readFile('firebase.json', 'utf8'));
+const project = JSON.parse(await readFile('.firebaserc', 'utf8'));
+assert.equal(project.projects.default, 'atmos-hvac');
+assert.equal(config.hosting.public, 'dist');
+assert.equal(config.hosting.rewrites, undefined, 'No SPA catch-all rewrite: use Astro static routes');
+assert.ok(config.hosting.headers.some(rule =>
+  rule.headers.some(h => h.key === 'X-Robots-Tag' && /noindex/.test(h.value))
+));
+for (const page of routes) {
+  const path = 'dist/' + page;
+  assert.ok((await stat(path)).isFile(), `Missing Astro page: ${path}`);
+  const html = await readFile(path, 'utf8');
+  assert.match(html, /noindex,nofollow/, `Missing fictional-site robots directive: ${page}`);
+  assert.doesNotMatch(html, /\/(?:modular-HVAC)\//, `Pages-only base leaked into Firebase build: ${page}`);
+}
+const contact = await readFile('dist/contact/index.html', 'utf8');
+assert.match(contact, /nothing is sent to a contractor/i);
+assert.match(contact, /id="preview-request"/);
+console.log(`Firebase Hosting output verified: ${routes.length} static routes and demo-only contact.`);

@@ -1,7 +1,5 @@
-name: Publish Atmos portfolio demo to GitHub Pages
+name: Legacy GitHub Pages fallback
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
