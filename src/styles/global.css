@@ -276,3 +276,12 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   .hero-cinematic-scene .hero-cinematic-house-frame{transition:none!important;transform:none!important;will-change:auto!important}
   .hero-cinematic-actions .button:hover{transform:none}
 }
+
+
+/* Desktop composition: keep the first screen compact without shrinking the house. */
+@media (min-width:901px){
+  .hero.hero-cinematic{padding-top:28px;padding-bottom:30px}
+  .hero-cinematic-copy{align-self:center;padding-top:8px}
+  .hero-cinematic-description{max-width:32ch}
+  .hero-cinematic-disclosure{margin-top:12px}
+}

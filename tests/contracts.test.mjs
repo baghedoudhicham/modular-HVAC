@@ -156,3 +156,13 @@ test('Existing compact logo motif is retained while its cluttered descriptor is 
  assert.doesNotMatch(visuals,/HOME CLIMATE CARE/);
  assert.match(visuals,/Preview a request/);
 });
+
+test('Hosting deployment is guarded until all four hero artwork files are committed', async () => {
+  const workflow = await read('../.github/workflows/deploy-firebase.yml');
+  const script = await read('../scripts/verify-hero-assets.mjs');
+  assert.match(workflow,/node scripts\/verify-hero-assets\.mjs/);
+  assert.match(script,/atmos-house-mobile\.webp/);
+  assert.match(script,/atmos-atmosphere\.webp/);
+  assert.match(script,/atmos-garden\.webp/);
+  assert.match(script,/Missing hero art:/);
+});

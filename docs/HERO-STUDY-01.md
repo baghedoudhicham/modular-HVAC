@@ -25,3 +25,7 @@ This is a **hero-only redesign**, using the approved December 10 illustration di
 
 ## Visual acceptance gate
 Check the **real layered images** at 1440, 834, 390 and 320px. Watch header/wordmark fit, hero headline wrapping, clipping, CTA reachability, image edge masking, 200% zoom, keyboard, and hover/reduced-motion. No new Firebase deployment is authorized by this PR.
+
+## Release safety gate
+
+The manual Firebase workflow now runs `scripts/verify-hero-assets.mjs` before deploying. Until all four binary assets are uploaded and confirmed to be WebP, the workflow will fail intentionally instead of publishing a broken hero. CI checks source and route correctness separately from this binary handoff.
