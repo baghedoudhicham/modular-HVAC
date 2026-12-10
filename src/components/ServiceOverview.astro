@@ -1,5 +1,21 @@
 ---
-import { serviceOverview } from '../lib/templates.js';
-const { limit } = Astro.props;
+import { services } from '../lib/content.js';
+import ServiceCard from './ui/ServiceCard.astro';
+import SectionLabel from './ui/SectionLabel.astro';
+interface Props { limit?: number }
+const { limit = 6 } = Astro.props;
 ---
-<Fragment set:html={serviceOverview({ limit })} />
+<section class="service-section service-editorial" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-heading">
+      <SectionLabel text="Service directory" />
+      <div class="heading-duo">
+        <h2 id="services-heading">Find the right<br /><em>kind of help.</em></h2>
+        <div class="heading-aside"><p>Start with heating or cooling, or look at equipment, air quality, upkeep, and replacement.</p><a href="/services/" class="underlink">See all services <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+    <div class="service-grid service-grid-editorial">
+      {services.slice(0,limit).map((service, i) => <ServiceCard service={service} featured={i < 2} />)}
+    </div>
+  </div>
+</section>

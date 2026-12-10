@@ -31,8 +31,8 @@ export function footer() {
 
 export function ribbon(){return `<div class="demo-ribbon"><div class="container"><span class="ribbon-mark"></span><span>CONCEPT DEMO</span><span class="ribbon-copy">An example HVAC site — company details, contact methods and service coverage are not verified.</span></div></div>`;}
 
-export function eyebrow(number, text){return `<div class="section-eyebrow"><span class="mono index">${number}</span><span class="line"></span><span class="mono">${text}</span></div>`;}
-export function cta({dark=false,title="Let's make home feel right.",body='Share what you’re noticing. This demo shows the request process without sending or scheduling anything.',href="/contact/#request"}={}) {return `<section class="end-cta ${dark?'end-cta-dark':''}"><div class="container end-cta-inner"><div>${eyebrow('↗','YOUR NEXT STEP')}<h2>${title}</h2><p>${body}</p></div><div class="cta-actions"><a class="button button-citron" href="${href}">Preview a request ${icon('arrowUp')}</a><a class="underlink" href="/contact/#call">Phone information ${icon('arrow')}</a></div><div class="cta-orbit orbit-one"></div><div class="cta-orbit orbit-two"></div></div></section>`;}
+export function eyebrow(number, text){return `<div class="section-eyebrow section-eyebrow-quiet"><span class="mono">${text}</span></div>`;}
+export function cta({dark=false,title="Know what to ask before you book.",body='Share what you’re noticing. This demo shows the request process without sending or scheduling anything.',href="/contact/#request"}={}) {return `<section class="end-cta ${dark?'end-cta-dark':''}"><div class="container end-cta-inner"><div>${eyebrow('↗','YOUR NEXT STEP')}<h2>${title}</h2><p>${body}</p></div><div class="cta-actions"><a class="button button-citron" href="${href}">Preview a request ${icon('arrowUp')}</a><a class="underlink" href="/contact/#call">Phone information ${icon('arrow')}</a></div></div></section>`;}
 
 const roomLabels = `<span class="house-room room-a">LIVING / AIR</span><span class="house-room room-b">REST / AIR</span><span class="house-room room-c">CIRCULATION</span>`;
 export function houseFigure({compact=false}={}) {

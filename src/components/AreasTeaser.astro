@@ -1,4 +1,9 @@
 ---
-import { areasSnippet } from '../lib/templates.js';
+import SectionLabel from './ui/SectionLabel.astro';
 ---
-<Fragment set:html={areasSnippet()} />
+<section class="local-check-section" aria-labelledby="coverage-heading">
+  <div class="container local-check-grid">
+    <div><SectionLabel text="Before you book" /><h2 id="coverage-heading">Coverage comes<br />before confirmation.</h2></div>
+    <div class="local-check-detail"><p>Service areas and operating hours belong to the real contractor. This portfolio example doesn't guess which ZIP codes are covered.</p><a class="underlink" href="/areas/">How coverage is verified <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>

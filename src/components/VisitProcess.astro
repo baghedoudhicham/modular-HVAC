@@ -1,4 +1,17 @@
 ---
-import { clearProcess } from '../lib/templates.js';
+import SectionLabel from './ui/SectionLabel.astro';
 ---
-<Fragment set:html={clearProcess()} />
+<section class="process-section process-editorial" aria-labelledby="process-heading">
+  <div class="container process-layout">
+    <div class="process-left">
+      <SectionLabel text="A service visit, explained" inverse />
+      <h2 id="process-heading">What happens<br /><em>after you ask?</em></h2>
+      <p>A real provider would confirm availability before a visit. This example shows the steps, not an active booking service.</p>
+    </div>
+    <ol class="visit-steps">
+      <li class="visit-step"><span class="mono">01</span><div><h3>Describe the problem</h3><p>Tell the provider which rooms, sounds, or temperatures seem different, and when it started.</p></div></li>
+      <li class="visit-step"><span class="mono">02</span><div><h3>Confirm the visit</h3><p>The business would check service coverage, availability, and whether your situation needs urgent attention.</p></div></li>
+      <li class="visit-step"><span class="mono">03</span><div><h3>Review the findings</h3><p>After an in-person assessment, a qualified technician explains options and any proposed work.</p></div></li>
+    </ol>
+  </div>
+</section>

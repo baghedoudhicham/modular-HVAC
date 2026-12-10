@@ -1,4 +1,25 @@
 ---
-import { seasonal } from '../lib/templates.js';
+import { icon } from '../lib/visuals.js';
+import SectionLabel from './ui/SectionLabel.astro';
 ---
-<Fragment set:html={seasonal()} />
+<section class="seasonal-section seasonal-editorial" aria-labelledby="seasons-heading">
+  <div class="container">
+    <div class="section-heading compact-heading">
+      <SectionLabel text="Heating & cooling" />
+      <div class="heading-duo">
+        <h2 id="seasons-heading">Two seasons.<br /><em>Two ways to start.</em></h2>
+        <p>A house that won't warm up needs a different conversation than one that won't cool down.</p>
+      </div>
+    </div>
+    <div class="seasonal-grid">
+      <a href="/services/heating/" class="season-card season-heating">
+        <div class="season-card-top"><span>HEATING</span><span aria-hidden="true"><Fragment set:html={icon('arrowUp',22)} /></span></div>
+        <div class="season-card-bottom"><p class="season-card-symptom">Cold rooms / short cycling / no heat</p><h3>The heat<br />isn't holding.</h3><p>What to notice before asking someone to inspect the system.</p></div>
+      </a>
+      <a href="/services/cooling/" class="season-card season-cooling">
+        <div class="season-card-top"><span>COOLING</span><span aria-hidden="true"><Fragment set:html={icon('arrowUp',22)} /></span></div>
+        <div class="season-card-bottom"><p class="season-card-symptom">Warm air / weak flow / uneven rooms</p><h3>The AC<br />can't keep up.</h3><p>Understand the concern, then find the right next step.</p></div>
+      </a>
+    </div>
+  </div>
+</section>

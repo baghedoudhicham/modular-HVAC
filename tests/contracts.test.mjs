@@ -76,3 +76,29 @@ test('GitHub Pages link rewrite preserves local anchors, external links and cont
   assert.match(once, /href="https:\/\/example\.com"/);
   assert.equal(rebaseHtml(once), once);
 });
+
+test('Astro editorial home sections are semantic modules rather than string-template wrappers', async () => {
+  const names = ['Hero','ComfortStatement','ComfortSelector','SeasonalGuide','ServiceOverview','VisitProcess','AreasTeaser','FinalCTA'];
+  for (const name of names) {
+    const source = await read(`../src/components/${name}.astro`);
+    assert.match(source, /<section\b/, `${name} should own its semantic section`);
+    assert.doesNotMatch(source, /set:html=\{(?:rebaseMarkup\()?\s*(?:hero|seasonal|introStatement|serviceOverview|clearProcess|areasSnippet|selectors|cta)\(/,
+      `${name} should not be a string-template wrapper`);
+  }
+});
+test('service guide headings are specific and authored per service', () => {
+  for (const service of services) {
+    assert.ok(service.heroLine?.length > 12, service.id);
+    assert.doesNotMatch(service.heroLine, /guesswork|best|peace of mind/i);
+    assert.match(serviceDetail(service), new RegExp(service.heroLine.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+});
+test('comfort options and context carry through to demo-only request', async () => {
+  const {comfortChoices}=await import('../src/lib/content.js');
+  const choices=await read('../src/components/ComfortSelector.astro');
+  assert.equal(comfortChoices.length, 4);
+  for (const choice of comfortChoices) assert.ok(routes[choice.key]?.contactHref.includes('concern='));
+  assert.match(choices,/data-comfort=/);
+  assert.match(choices,/outcome-request/);
+  assert.match(choices,/aria-live="polite"/);
+});
