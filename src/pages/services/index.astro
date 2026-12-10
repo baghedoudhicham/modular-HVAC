@@ -1,7 +1,24 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { servicesPage } from '../../lib/templates.js';
+import ServiceOverview from '../../components/ServiceOverview.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import { houseFigure } from '../../lib/visuals.js';
 ---
-<SiteLayout title="Services" description="Heating, cooling, heat pumps, air quality, maintenance and replacement service guides." activePath="/services/">
-  <Fragment set:html={servicesPage()} />
+<SiteLayout title="Services" description="Six residential HVAC service guides, from cooling and heating to maintenance and equipment replacement." activePath="/services/">
+  <section class="subhero subhero-plum services-hero" aria-labelledby="services-page-heading">
+    <div class="container subhero-grid">
+      <div>
+        <SectionLabel text="Heating, cooling, equipment & air" inverse />
+        <h1 id="services-page-heading">Start with<br /><em>the symptom.</em></h1>
+        <p>Six guides to what you can notice, what a professional visit might involve, and which questions are worth asking.</p>
+      </div>
+      <div class="subhero-visual services-house">
+        <Fragment set:html={houseFigure({ compact: true })} />
+      </div>
+    </div>
+  </section>
+  <ServiceOverview />
+  <aside class="service-directory-note"><div class="container"><p><strong>A guide is not a diagnosis.</strong> Repairs, load calculations and equipment recommendations require a qualified professional evaluating the actual home.</p></div></aside>
+  <FinalCTA dark />
 </SiteLayout>

@@ -19,6 +19,13 @@ jobs:
       - run: npm run build
       - name: Verify Firebase Hosting static output
         run: node scripts/verify-firebase-build.mjs
+      - name: Upload Astro preview for visual review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atmos-static-preview
+          path: dist
+          retention-days: 2
       - name: Verify Pages-style output without publishing
         run: |
           GITHUB_PAGES=true npm run build

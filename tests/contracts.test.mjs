@@ -102,3 +102,11 @@ test('comfort options and context carry through to demo-only request', async () 
   assert.match(choices,/outcome-request/);
   assert.match(choices,/aria-live="polite"/);
 });
+
+test('services index reuses the same semantic Astro service modules', async () => {
+ const page=await read('../src/pages/services/index.astro');
+ assert.match(page, /<ServiceOverview\b/);
+ assert.match(page, /<FinalCTA\b/);
+ assert.match(page, /houseFigure/);
+ assert.doesNotMatch(page, /servicesPage\(/);
+});
