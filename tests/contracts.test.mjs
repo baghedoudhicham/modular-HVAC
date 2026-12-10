@@ -64,3 +64,15 @@ test('open navigation can be dismissed with Escape from the trigger',async()=>{
  assert.match(script,/menu && !menu\.hidden/);
  assert.match(script,/menuBtn\?\.focus\(\)/);
 });
+
+import { rebaseHtml } from '../scripts/rewrite-pages.mjs';
+test('GitHub Pages link rewrite preserves local anchors, external links and contact context', () => {
+  const sample = '<a href="/services/">guide</a><a href="/contact/?service=heating#request">preview</a><a href="#main">skip</a><img src="/favicon.svg"><a href="https://example.com">external</a>';
+  const once = rebaseHtml(sample);
+  assert.match(once, /href="\/modular-HVAC\/contact\/\?service=heating#request"/);
+  assert.match(once, /href="\/modular-HVAC\/services\/"/);
+  assert.match(once, /src="\/modular-HVAC\/favicon.svg"/);
+  assert.match(once, /href="#main"/);
+  assert.match(once, /href="https:\/\/example\.com"/);
+  assert.equal(rebaseHtml(once), once);
+});

@@ -46,3 +46,7 @@ Business facts, contact details, coverage, credentials and reviews are deliberat
 This is a working implementation template, **not a live contractor website**. Before publishing for a real company: verify the legal name/credentials, claims, locations, hours, phone, licensed media and technical copy; wire a server-validated secure booking endpoint or scheduler; approve localized emergency guidance; audit accessibility including screen readers and mobile; and measure CWV. Never report demo-only form submission as a completed booking.
 
 See `docs/IMPLEMENTATION.md` and `docs/QA.md`.
+
+## Publishing the fictional demo
+
+The Astro site remains a fictional Atmos portfolio example with no real service coverage, credentials or booking. A GitHub Pages workflow in `.github/workflows/deploy-pages.yml` builds the 12 static routes with the `/modular-HVAC/` base, rewrites authored root links, checks for broken root paths and preserves `noindex,nofollow` metadata. Publishing does not send, save or dispatch contact-form entries. Enable **Settings → Pages → Build and deployment → GitHub Actions** if Pages has not been configured. Do not add a CMS or live form without verified business requirements.

@@ -1,6 +1,10 @@
 import { routes } from '../lib/content.js';
 import { icon } from '../lib/visuals.js';
 
+// Prefix links created after load when hosted as a GitHub Pages project site.
+const pagePrefix = location.pathname.startsWith('/modular-HVAC/') ? '/modular-HVAC' : '';
+const localRoute = path => pagePrefix && path.startsWith('/') && !path.startsWith(pagePrefix + '/') ? pagePrefix + path : path;
+
 // Mobile menu can be closed by the trigger, Escape, or by following a link.
 const menuBtn = document.querySelector('.mobile-toggle');
 const menu = document.getElementById('mobile-menu');
@@ -59,8 +63,8 @@ document.querySelectorAll('[data-comfort]').forEach(button => button.addEventLis
   panel.querySelector('.outcome-body').textContent = route.explanation;
   const info = panel.querySelector('.outcome-link');
   info.querySelector('.outcome-link-label').textContent = route.link;
-  info.href = route.href;
-  panel.querySelector('.outcome-request').href = route.contactHref;
+  info.href = localRoute(route.href);
+  panel.querySelector('.outcome-request').href = localRoute(route.contactHref);
 }));
 
 // No coverage data has been approved. Do not infer whether a ZIP is served.
