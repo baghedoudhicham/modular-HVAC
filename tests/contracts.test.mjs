@@ -109,3 +109,18 @@ test('services index reuses the same semantic Astro service modules', async () =
  assert.match(page, /houseFigure/);
  assert.doesNotMatch(page, /servicesPage\(/);
 });
+
+test('Fontshare typography stays consistent across all Astro routes', async () => {
+  const css=await read('../src/styles/global.css');
+  const shell=await read('../src/layouts/SiteLayout.astro');
+  assert.match(css,/--heading:'Cabinet Grotesk'/);
+  assert.match(css,/--body:'Ranade'/);
+  assert.match(css,/--mono:'IBM Plex Mono'/);
+  assert.doesNotMatch(css,/Bricolage Grotesque|DM Sans|fonts\.googleapis\.com\/css2\?family=Bricolage/);
+  assert.match(shell,/api\.fontshare\.com\/v2\/css/);
+  assert.match(shell,/cabinet-grotesk@400,500,700,800/);
+  assert.match(shell,/ranade@400,500,600,700/);
+  assert.match(shell,/display=swap/);
+  assert.match(shell,/fonts\.googleapis\.com\/css2\?family=IBM\+Plex\+Mono/);
+  assert.match(css,/@media\(max-width:350px\)/);
+});
