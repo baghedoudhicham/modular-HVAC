@@ -140,3 +140,74 @@ if (contactForm) {
     status.textContent = 'Preview complete. Nothing was submitted, saved on a server, dispatched, or scheduled. This was only a local form-validation example.';
   });
 }
+
+/* The hero uses transformed image layers, never simulated sensor readings.
+ * Motion is subtle and optional. When reduced motion is requested, all layers
+ * remain stationary and no frame loop runs. */
+const heroParallax = document.querySelector('[data-hero-parallax]');
+if (heroParallax) {
+  const image = heroParallax.querySelector('[data-hero-asset]');
+  const fallback = heroParallax.querySelector('.hero-cinematic-fallback');
+  const scene = heroParallax.querySelector('[data-hero-scene]');
+  const layers = [...scene.querySelectorAll('[data-parallax-depth]')];
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function showFallback() {
+    heroParallax.classList.add('hero-asset-unavailable');
+    if (fallback) fallback.hidden = false;
+  }
+  if (image?.complete && !image.naturalWidth) showFallback();
+  image?.addEventListener('error', showFallback, { once: true });
+
+  let frame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let within = false;
+
+  function resetLayers() {
+    for (const layer of layers) {
+      layer.style.removeProperty('--hero-depth-x');
+      layer.style.removeProperty('--hero-depth-y');
+    }
+  }
+  function updateScene() {
+    frame = 0;
+    if (motionPreference.matches || heroParallax.classList.contains('hero-asset-unavailable')) {
+      resetLayers();
+      return;
+    }
+    const rect = scene.getBoundingClientRect();
+    const viewport = window.innerHeight || 800;
+    const centerOffset = Math.max(-1, Math.min(1, (viewport / 2 - (rect.top + rect.height / 2)) / viewport));
+    const pointerEnabled = finePointer.matches && within;
+    for (const layer of layers) {
+      const depth = Number(layer.dataset.parallaxDepth) || 0;
+      const x = (pointerEnabled ? pointerX : 0) * depth * 9;
+      const y = ((pointerEnabled ? pointerY * 8 : 0) + centerOffset * 10) * depth;
+      layer.style.setProperty('--hero-depth-x', x.toFixed(2) + 'px');
+      layer.style.setProperty('--hero-depth-y', y.toFixed(2) + 'px');
+    }
+  }
+  function requestSceneUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateScene);
+  }
+  scene.addEventListener('pointermove', e => {
+    if (!finePointer.matches || motionPreference.matches) return;
+    const rect = scene.getBoundingClientRect();
+    pointerX = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
+    pointerY = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
+    within = true;
+    requestSceneUpdate();
+  }, { passive: true });
+  scene.addEventListener('pointerleave', () => {
+    within = false;
+    pointerX = pointerY = 0;
+    requestSceneUpdate();
+  });
+  window.addEventListener('scroll', requestSceneUpdate, { passive: true });
+  window.addEventListener('resize', requestSceneUpdate, { passive: true });
+  motionPreference.addEventListener?.('change', requestSceneUpdate);
+  finePointer.addEventListener?.('change', requestSceneUpdate);
+  requestSceneUpdate();
+}
