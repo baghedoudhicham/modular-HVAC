@@ -47,6 +47,17 @@ This is a working implementation template, **not a live contractor website**. Be
 
 See `docs/IMPLEMENTATION.md` and `docs/QA.md`.
 
-## Publishing the fictional demo
+## Firebase Hosting release target
 
-The Astro site remains a fictional Atmos portfolio example with no real service coverage, credentials or booking. A GitHub Pages workflow in `.github/workflows/deploy-pages.yml` builds the 12 static routes with the `/modular-HVAC/` base, rewrites authored root links, checks for broken root paths and preserves `noindex,nofollow` metadata. Publishing does not send, save or dispatch contact-form entries. Enable **Settings → Pages → Build and deployment → GitHub Actions** if Pages has not been configured. Do not add a CMS or live form without verified business requirements.
+This repository targets Firebase Hosting project `atmos-hvac` for the fictional portfolio site. **Astro remains a static build**, so no Firebase browser SDK, Analytics, Auth, Firestore, Functions, or CMS is required.
+
+- `firebase.json` serves the `dist/` output and sets a noindex response header.
+- `.firebaserc` selects the public project ID (not deployment authorization).
+- `npm run check && npm run build && node scripts/verify-firebase-build.mjs` validates the static output.
+- `.github/workflows/deploy-firebase.yml` is **manual-only** and requires an authorized GitHub secret named `FIREBASE_SERVICE_ACCOUNT_ATMOS_HVAC`. Never put the service-account JSON in code, chat, or version control.
+- Set up the default Firebase Hosting site in the Firebase console if it doesn't exist, then authorize the GitHub Action using least-privileged credentials. Firebase CLI's `firebase init hosting:github` can provision the service account and a GitHub secret, but review any generated workflow before adopting it.
+- Alternatively, from an already authenticated local Firebase CLI: `npm run build && node scripts/verify-firebase-build.mjs && firebase deploy --only hosting --project atmos-hvac`.
+
+The default Hosting addresses are expected to be `https://atmos-hvac.web.app/` and `https://atmos-hvac.firebaseapp.com/`, but neither URL is evidence of a successful release until a Hosting deployment is confirmed. GitHub Pages support is retained only as an optional manual fallback; it is no longer triggered by pushes to `main`.
+
+This is still a **fictional site**: no service coverage, credentials, customer reviews, prices, guarantees, live dispatch, or real form submission. Do not install Google Analytics without a separate purpose, disclosure, and consent decision.

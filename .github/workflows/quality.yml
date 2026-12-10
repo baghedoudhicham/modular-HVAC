@@ -17,6 +17,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run check
       - run: npm run build
+      - name: Verify Firebase Hosting static output
+        run: node scripts/verify-firebase-build.mjs
       - name: Verify Pages-style output without publishing
         run: |
           GITHUB_PAGES=true npm run build
