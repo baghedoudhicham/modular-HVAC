@@ -1,23 +1,30 @@
 ---
-import { houseFigure, icon } from '../lib/visuals.js';
-import SectionLabel from './ui/SectionLabel.astro';
+import { houseFigure } from '../lib/visuals.js';
 ---
-<section class="hero hero-editorial" aria-labelledby="home-title">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <SectionLabel text="Heating, cooling & the spaces between" />
-      <h1 id="home-title">Make room<br />for <em>better</em><br />air.</h1>
-      <p class="hero-description">An upstairs room that never cools. Heat that cuts out halfway through the night. Start with what feels wrong, not a part number.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#comfort-selector">Find your starting point <Fragment set:html={icon('arrowUp',18)} /></a>
-        <a class="button button-quiet" href="/services/">Browse services <Fragment set:html={icon('arrow',18)} /></a>
+<section class="hero hero-cinematic" aria-labelledby="home-title" data-hero-parallax>
+  <div class="container hero-cinematic-grid">
+    <div class="hero-cinematic-copy">
+      <h1 id="home-title">Make room<br />for <em>better</em><br />air<span class="hero-period">.</span></h1>
+      <p class="hero-cinematic-description">
+        Heating, cooling, and indoor air quality guidance for the way homes feel,
+        room by room and season by season.
+      </p>
+      <div class="hero-cinematic-actions">
+        <a class="button hero-cinematic-primary" href="/services/">Explore services</a>
+        <a class="button hero-cinematic-secondary" href="/contact/#request">Preview a request</a>
       </div>
-      <p class="hero-support">A fictional contractor concept. No appointments or quotes are sent.</p>
     </div>
-    <div class="hero-visual">
-      <div class="hero-paper-label"><span>Inside a home</span><span>Airflow study / illustration</span></div>
-      <Fragment set:html={houseFigure()} />
-      <div class="hero-visual-caption"><p>Change between heating and cooling to see a simplified airflow path. This is not equipment telemetry.</p></div>
-    </div>
+    <figure class="hero-cinematic-scene" aria-label="Conceptual three-dimensional cutaway of a two-story home showing heating and cooling airflow. Not a technical installation diagram." data-hero-scene>
+      <img class="hero-cinematic-layer hero-cinematic-atmosphere" data-parallax-depth="-0.40" src="/hero/atmos-atmosphere.webp" width="1300" height="732" alt="" loading="eager" decoding="async" fetchpriority="low" aria-hidden="true" />
+      <picture class="hero-cinematic-house-frame" data-parallax-depth="0.60">
+        <source media="(max-width: 620px)" srcset="/hero/atmos-house-mobile.webp" type="image/webp" />
+        <img class="hero-cinematic-layer hero-cinematic-house" data-hero-asset src="/hero/atmos-house.webp" width="1400" height="1050" alt="" loading="eager" decoding="async" fetchpriority="high" aria-hidden="true" />
+      </picture>
+      <img class="hero-cinematic-layer hero-cinematic-garden" data-parallax-depth="1.10" src="/hero/atmos-garden.webp" width="1300" height="732" alt="" loading="eager" decoding="async" fetchpriority="low" aria-hidden="true" />
+      <div class="hero-cinematic-fallback" hidden>
+        <Fragment set:html={houseFigure()} />
+      </div>
+    </figure>
+    <p class="hero-cinematic-disclosure">Atmos is a fictional website concept. No bookings or quotes are submitted.</p>
   </div>
 </section>

@@ -124,3 +124,45 @@ test('Fontshare typography stays consistent across all Astro routes', async () =
   assert.match(shell,/fonts\.googleapis\.com\/css2\?family=IBM\+Plex\+Mono/);
   assert.match(css,/@media\(max-width:350px\)/);
 });
+
+test('Cinematic hero is one semantic H1 with contextual CTAs and no decorative labels',async()=>{
+ const hero=await read('../src/components/Hero.astro');
+ assert.match(hero,/<h1 id="home-title">Make room/);
+ assert.match(hero,/href="\/services\/"/);
+ assert.match(hero,/href="\/contact\/#request"/);
+ assert.match(hero,/No bookings or quotes are submitted/);
+ assert.doesNotMatch(hero,/SectionLabel|hero-paper-label|arrowUp|hero-kicker/);
+ assert.match(hero,/hero-cinematic-scene/);
+ assert.match(hero,/data-hero-asset/);
+});
+test('Layered house hero has accessible static and reduced-motion fallbacks',async()=>{
+ const hero=await read('../src/components/Hero.astro');
+ const css=await read('../src/styles/global.css');
+ const script=await read('../src/scripts/interactions.js');
+ for(const name of ['atmos-house.webp','atmos-house-mobile.webp','atmos-garden.webp','atmos-atmosphere.webp'])assert.match(hero,new RegExp(name));
+ assert.match(hero,/aria-label="Conceptual three-dimensional cutaway/);
+ assert.match(hero,/houseFigure\(\)/);
+ assert.match(hero,/width="1400" height="1050"/);
+ assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
+ assert.match(script,/requestAnimationFrame\(updateScene\)/);
+ assert.match(script,/matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
+ assert.match(script,/showFallback/);
+ assert.doesNotMatch(script,/setInterval\(|localStorage|sessionStorage/);
+});
+test('Existing compact logo motif is retained while its cluttered descriptor is removed',async()=>{
+ const visuals=await read('../src/lib/visuals.js');
+ assert.match(visuals,/function logomark\(/);
+ assert.match(visuals,/M9 35V17\.5L24 7l15 10\.5V35/);
+ assert.doesNotMatch(visuals,/HOME CLIMATE CARE/);
+ assert.match(visuals,/Preview a request/);
+});
+
+test('Hosting deployment is guarded until all four hero artwork files are committed', async () => {
+  const workflow = await read('../.github/workflows/deploy-firebase.yml');
+  const script = await read('../scripts/verify-hero-assets.mjs');
+  assert.match(workflow,/node scripts\/verify-hero-assets\.mjs/);
+  assert.match(script,/atmos-house-mobile\.webp/);
+  assert.match(script,/atmos-atmosphere\.webp/);
+  assert.match(script,/atmos-garden\.webp/);
+  assert.match(script,/Missing hero art:/);
+});

@@ -30,7 +30,7 @@ const monoCss = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="top"></div>
-  <Fragment set:html={ribbon()} />
+  {activePath !== '/' && <Fragment set:html={ribbon()} />}
   <Fragment set:html={header(activePath)} />
   <main id="main"><slot /></main>
   <Fragment set:html={footer()} />
