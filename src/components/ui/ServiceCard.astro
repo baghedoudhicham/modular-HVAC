@@ -6,13 +6,11 @@ const { service, featured = false } = Astro.props;
 ---
 <a href={`/services/${service.id}/`} class:list={['service-tile', 'service-tile-editorial', `service-tile-${service.id}`, { 'is-featured': featured }]} aria-label={`Explore ${service.title} guidance`}>
   <div class="service-tile-top">
-    <span class="service-card-start" aria-hidden="true"></span>
     <span class="tile-arrow" aria-hidden="true"><Fragment set:html={icon('arrowUp',20)} /></span>
   </div>
   <div class="service-tile-icon" aria-hidden="true"><Fragment set:html={serviceMotif(service.motif)} /></div>
   <div class="tile-bottom">
     <h3>{service.title}</h3>
     <p>{service.description}</p>
-    <span class="service-card-link">Explore service <span aria-hidden="true">↗</span></span>
   </div>
 </a>
