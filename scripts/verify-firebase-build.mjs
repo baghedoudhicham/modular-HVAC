@@ -1,5 +1,6 @@
 import { readFile, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { services } from '../src/lib/content.js';
 
 const routes = [
   'index.html', 'heating-cooling/index.html', 'services/index.html',
@@ -23,6 +24,15 @@ for (const page of routes) {
   assert.match(html, /noindex,nofollow/, `Missing fictional-site robots directive: ${page}`);
   assert.doesNotMatch(html, /\/(?:modular-HVAC)\//, `Pages-only base leaked into Firebase build: ${page}`);
 }
+
+for (const service of services) {
+  const html = await readFile(`dist/services/${service.id}/index.html`, 'utf8');
+  assert.ok(html.includes(service.title), `Missing service title: ${service.id}`);
+  assert.ok(html.includes(service.heroLine), `Missing service-specific heading: ${service.id}`);
+  assert.ok(html.includes(`service=${service.id}`), `Missing contextual demo request: ${service.id}`);
+  assert.ok(html.includes('What a visit could involve'));
+}
+
 const contact = await readFile('dist/contact/index.html', 'utf8');
 assert.match(contact, /nothing is sent to a contractor/i);
 assert.match(contact, /id="preview-request"/);

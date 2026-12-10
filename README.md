@@ -32,10 +32,10 @@ Astro generates static HTML, with JavaScript only for accessible menu, illustrat
 |---|---|
 | `src/pages/**/*.astro` | Astro route entrypoints and static service generation |
 | `src/layouts/SiteLayout.astro` | Shared semantic shell, SEO and navigation |
-| `src/components/*.astro` | Home-page section composition |
+| `src/components/*.astro` | Authored homepage sections and shared six-service detail template |
 | `src/lib/content.js` | CMS-ready business and service content records |
-| `src/lib/visuals.js` | Original house SVG, UI primitives, navigation and service tiles |
-| `src/lib/templates.js` | Authored markup for long-form inner-page sections |
+| `src/lib/visuals.js` | Original house SVG, controlled UI graphics and shared navigation |
+| `src/lib/templates.js` | Remaining copy-first markup for company/contact/areas/heating pages, pending incremental migration |
 | `src/scripts/interactions.js` | Progressive enhancement, no UI re-rendering or API calls |
 | `src/styles/global.css` | Original design tokens, typography and responsive system |
 
@@ -45,7 +45,7 @@ Business facts, contact details, coverage, credentials and reviews are deliberat
 
 This is a working implementation template, **not a live contractor website**. Before publishing for a real company: verify the legal name/credentials, claims, locations, hours, phone, licensed media and technical copy; wire a server-validated secure booking endpoint or scheduler; approve localized emergency guidance; audit accessibility including screen readers and mobile; and measure CWV. Never report demo-only form submission as a completed booking.
 
-See `docs/IMPLEMENTATION.md` and `docs/QA.md`.
+See `docs/IMPLEMENTATION.md`, `docs/DESIGN-AUDIT.md` and `docs/QA.md`.
 
 ## Firebase Hosting release target
 
@@ -61,3 +61,9 @@ This repository targets Firebase Hosting project `atmos-hvac` for the fictional 
 The default Hosting addresses are expected to be `https://atmos-hvac.web.app/` and `https://atmos-hvac.firebaseapp.com/`, but neither URL is evidence of a successful release until a Hosting deployment is confirmed. GitHub Pages support is retained only as an optional manual fallback; it is no longer triggered by pushes to `main`.
 
 This is still a **fictional site**: no service coverage, credentials, customer reviews, prices, guarantees, live dispatch, or real form submission. Do not install Google Analytics without a separate purpose, disclosure, and consent decision.
+
+## Editorial module pass
+
+The homepage and six service guides now compose real Astro sections rather than duplicated HTML-string templates. `ui/SectionLabel` and `ui/ServiceCard` provide reusable primitives, and `src/lib/types.ts` documents each service record. Service-directory modules reuse exactly the same cards as the homepage; heating and cooling lead, followed by four secondary services. The house cutaway remains the original visual anchor and does not represent live telemetry. More specific copy replaces generic slogans and fake measurement badges.
+
+Pull request builds upload a short-lived `atmos-static-preview` artifact for manual screenshot/keyboard review. Publishing to Firebase remains manual-only; no PR pushes change the live site.

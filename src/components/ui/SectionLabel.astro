@@ -1,0 +1,5 @@
+---
+interface Props { text: string; inverse?: boolean }
+const { text, inverse = false } = Astro.props;
+---
+<p class:list={['module-label', { 'module-label-inverse': inverse }]}>{text}</p>

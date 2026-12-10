@@ -2,28 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { services, routes, brand, contactHref } from '../src/lib/content.js';
-import { houseFigure, selectors, serviceTile, header } from '../src/lib/visuals.js';
-import { serviceDetail } from '../src/lib/templates.js';
+import { houseFigure, header } from '../src/lib/visuals.js';
 const read=path=>readFile(new URL(path, import.meta.url),'utf8');
 test('six unique services generate six static slugs',()=>{assert.equal(services.length,6);assert.equal(new Set(services.map(x=>x.id)).size,6);});
 test('real contractor facts are absent, not fabricated',()=>{assert.equal(brand.name,'Atmos');assert.equal(brand.demo,true);assert.equal(brand.phone,null);assert.equal(brand.contactEndpoint,null);assert.equal(brand.schedulingEndpoint,null);assert.deepEqual(brand.serviceAreas,[]);assert.deepEqual(brand.verifiedReviews,[]);});
 test('four authored comfort routes connect guide to intake',()=>{assert.equal(Object.keys(routes).length,4);for(const r of Object.values(routes)){assert.match(r.href,/^\/(?:services|heating-cooling)\//);assert.match(r.contactHref,/^\/contact\/\?service=/);assert.match(r.contactHref,/#request$/);}assert.match(routes.replace.contactHref,/intent=estimate/);assert.match(routes.uneven.contactHref,/concern=uneven/);});
 test('interactive house is labeled as illustrative',()=>{const html=houseFigure();assert.match(html,/NOT LIVE DATA/);assert.match(html,/aria-pressed="true"/);assert.match(html,/<svg/);});
-test('selector exposes keyboard controls and cautions',()=>{const html=selectors();assert.match(html,/role="group"/);assert.match(html,/not a diagnosis/i);});
-test('service detail renders without browser location',()=>{for(const s of services){const html=serviceDetail(s);assert.match(html,new RegExp(s.title));assert.match(html,/What you might notice/);}});
-test('service tiles and navigation use Astro canonical paths',()=>{for(const s of services)assert.match(serviceTile(s),new RegExp(`/services/${s.id}/`));assert.match(header('/'),/aria-current="page"/);});
+test('selector exposes keyboard controls and cautions',async()=>{const html=await read('../src/components/ComfortSelector.astro');assert.match(html,/role="group"/);assert.match(html,/starting points, not diagnoses/i);assert.match(html,/data-comfort=/);});
+test('service detail is a reusable Astro module driven by service data',async()=>{const html=await read('../src/components/ServiceDetail.astro');assert.match(html,/service\.symptoms\.map/);assert.match(html,/service\.scope\.map/);assert.match(html,/service\.safeSteps\.map/);assert.match(html,/service\.heroLine/);assert.match(html,/What you might notice/);});
+test('service cards and navigation use Astro canonical paths',async()=>{const card=await read('../src/components/ui/ServiceCard.astro');assert.match(card,/\/services\//);assert.match(card,/service\.id/);assert.match(header('/'),/aria-current="page"/);});
 test('browser-only scripts never send data',async()=>{const script=await read('../src/scripts/interactions.js');assert.match(script,/Nothing was submitted, saved on a server/);assert.doesNotMatch(script,/fetch\(|sendBeacon\(|XMLHttpRequest\(|localStorage|sessionStorage/);});
 test('Astro static routes and shell exist',async()=>{for(const p of ['index.astro','about.astro','areas.astro','contact.astro','heating-cooling.astro','services/index.astro','services/[slug].astro']){assert.match(await read(`../src/pages/${p}`),/SiteLayout/);}const dynamic=await read('../src/pages/services/[slug].astro');assert.match(dynamic,/getStaticPaths/);assert.match(await read('../src/layouts/SiteLayout.astro'),/robots/);});
 test('no legacy html or service query links in site source',async()=>{for(const p of ['../src/lib/content.js','../src/lib/visuals.js','../src/lib/templates.js']){assert.doesNotMatch(await read(p),/href="\/[a-z-]+\.html/);assert.doesNotMatch(await read(p),/service\.html\?type=/);}});
 
-test('service guide calls to action retain service context',()=>{for(const service of services){const html=serviceDetail(service);assert.match(html,new RegExp(`\\?service=${service.id}`));assert.match(html,/#request/);}assert.match(serviceDetail(services.find(s=>s.id==='replacement')),/intent=estimate/);});
+test('service guides retain contextual intake URLs',async()=>{const component=await read('../src/components/ServiceDetail.astro');assert.match(component,/contactHref/);assert.match(component,/service\.id/);assert.match(component,/intent: service\.id === 'replacement'/);for(const service of services)assert.match(contactHref({service:service.id}),new RegExp(`service=${service.id}`));});
 test('contact demo is explicit about privacy and does not pretend to dispatch',async()=>{const { contactPage, heatingCooling }=await import('../src/lib/templates.js');const form=contactPage();assert.match(form,/nothing is sent to a contractor/i);assert.match(form,/browser may retain autofill/i);assert.match(form,/request-type/);assert.match(form,/id="request"/);assert.match(heatingCooling(),/services\/heating/);assert.match(heatingCooling(),/services\/cooling/);});
 test('data contract and URLs are stable for reuse without a CMS',()=>{for(const service of services){assert.match(service.id,/^[a-z]+(?:-[a-z]+)*$/);assert.ok(service.description.length>=35);for(const key of ['symptoms','scope','safeSteps'])assert.ok(service[key].length>=3);}assert.equal(contactHref(),'/contact/#request');assert.match(contactHref({service:'cooling',concern:'warm',intent:'repair'}),/^\/contact\/\?service=cooling&concern=warm&intent=repair#request$/);});
 
 
 test('nested Astro pages import existing local files', async()=>{
   const { access }=await import('node:fs/promises');
-  for(const file of ['../src/pages/index.astro','../src/pages/about.astro','../src/pages/areas.astro','../src/pages/contact.astro','../src/pages/heating-cooling.astro','../src/pages/services/index.astro','../src/pages/services/[slug].astro','../src/components/ServiceOverview.astro']){
+  for(const file of ['../src/pages/index.astro','../src/pages/about.astro','../src/pages/areas.astro','../src/pages/contact.astro','../src/pages/heating-cooling.astro','../src/pages/services/index.astro','../src/pages/services/[slug].astro','../src/components/ServiceOverview.astro','../src/components/ServiceDetail.astro']){
     const text=await read(file);
     for(const match of text.matchAll(/from ['"](\.[^'"]+)['"]/g)){
       await assert.doesNotReject(access(new URL(match[1],new URL(file,import.meta.url))),`${file} cannot resolve ${match[1]}`);
@@ -53,8 +52,8 @@ test('portfolio intake has no native data submission or enabled action without s
 test('all shared preview navigation is honest about demo-only contact', async()=>{
  const {header,footer}=await import('../src/lib/visuals.js');
  for(const html of [header('/'),footer()]) assert.match(html, /Preview (?:a request|request)/);
- const {serviceDetail}=await import('../src/lib/templates.js');
- for(const service of services) assert.match(serviceDetail(service),/Preview a request/);
+ const component=await read('../src/components/ServiceDetail.astro');
+ assert.match(component,/Preview a request/);
 });
 
 
@@ -75,4 +74,38 @@ test('GitHub Pages link rewrite preserves local anchors, external links and cont
   assert.match(once, /href="#main"/);
   assert.match(once, /href="https:\/\/example\.com"/);
   assert.equal(rebaseHtml(once), once);
+});
+
+test('Astro editorial home sections are semantic modules rather than string-template wrappers', async () => {
+  const names = ['Hero','ComfortStatement','ComfortSelector','SeasonalGuide','ServiceOverview','VisitProcess','AreasTeaser','FinalCTA'];
+  for (const name of names) {
+    const source = await read(`../src/components/${name}.astro`);
+    assert.match(source, /<section\b/, `${name} should own its semantic section`);
+    assert.doesNotMatch(source, /set:html=\{(?:rebaseMarkup\()?\s*(?:hero|seasonal|introStatement|serviceOverview|clearProcess|areasSnippet|selectors|cta)\(/,
+      `${name} should not be a string-template wrapper`);
+  }
+});
+test('service guide headings are specific and authored per service', () => {
+  for (const service of services) {
+    assert.ok(service.heroLine?.length > 12, service.id);
+    assert.doesNotMatch(service.heroLine, /guesswork|best|peace of mind/i);
+    assert.ok(service.heroLine.endsWith('.'), service.id);
+  }
+});
+test('comfort options and context carry through to demo-only request', async () => {
+  const {comfortChoices}=await import('../src/lib/content.js');
+  const choices=await read('../src/components/ComfortSelector.astro');
+  assert.equal(comfortChoices.length, 4);
+  for (const choice of comfortChoices) assert.ok(routes[choice.key]?.contactHref.includes('concern='));
+  assert.match(choices,/data-comfort=/);
+  assert.match(choices,/outcome-request/);
+  assert.match(choices,/aria-live="polite"/);
+});
+
+test('services index reuses the same semantic Astro service modules', async () => {
+ const page=await read('../src/pages/services/index.astro');
+ assert.match(page, /<ServiceOverview\b/);
+ assert.match(page, /<FinalCTA\b/);
+ assert.match(page, /houseFigure/);
+ assert.doesNotMatch(page, /servicesPage\(/);
 });

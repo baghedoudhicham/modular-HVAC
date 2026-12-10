@@ -1,4 +1,35 @@
 ---
-import { selectors } from '../lib/visuals.js';
+import { routes, comfortChoices } from '../lib/content.js';
+import { icon } from '../lib/visuals.js';
+import SectionLabel from './ui/SectionLabel.astro';
 ---
-<Fragment set:html={selectors()} />
+<section id="comfort-selector" class="selector-section selector-editorial" aria-labelledby="comfort-heading">
+  <div class="container selector-grid">
+    <div class="selector-lead">
+      <SectionLabel text="Choose by what you notice" />
+      <h2 id="comfort-heading">Where does<br />comfort <em>break down?</em></h2>
+      <p>Pick the closest description. You can read about the service or preview how a request would begin.</p>
+      <div class="selector-note"><Fragment set:html={icon('shield',19)} /><span>These are starting points, not diagnoses.</span></div>
+    </div>
+    <div class="selector-interface">
+      <p class="choice-heading">Your home, in your words</p>
+      <div class="selector-options" role="group" aria-label="Home comfort concern">
+        {comfortChoices.map((choice, i) => (
+          <button type="button" class:list={['selector-option', { selected: i === 0 }]} data-comfort={choice.key} aria-pressed={i === 0 ? 'true':'false'}>
+            <span class="choice-text"><strong>{choice.label}</strong><small>{choice.helper}</small></span>
+            <span class="choice-icon" aria-hidden="true"><Fragment set:html={icon('arrow',19)} /></span>
+          </button>
+        ))}
+      </div>
+      <div class="selector-outcome" aria-live="polite" aria-atomic="true">
+        <span class="mono outcome-eyebrow">{routes.warm.eyebrow}</span>
+        <h3 class="outcome-title">{routes.warm.title}</h3>
+        <p class="outcome-body">{routes.warm.explanation}</p>
+        <div class="outcome-actions">
+          <a class="button button-primary outcome-request" href={routes.warm.contactHref}>Preview a request <Fragment set:html={icon('arrowUp',16)} /></a>
+          <a class="underlink outcome-link" href={routes.warm.href}><span class="outcome-link-label">{routes.warm.link}</span><Fragment set:html={icon('arrow',17)} /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

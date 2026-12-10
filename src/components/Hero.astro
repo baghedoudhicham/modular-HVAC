@@ -1,4 +1,23 @@
 ---
-import { hero } from '../lib/templates.js';
+import { houseFigure, icon } from '../lib/visuals.js';
+import SectionLabel from './ui/SectionLabel.astro';
 ---
-<Fragment set:html={hero()} />
+<section class="hero hero-editorial" aria-labelledby="home-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <SectionLabel text="Heating, cooling & the spaces between" />
+      <h1 id="home-title">Make room<br />for <em>better</em><br />air.</h1>
+      <p class="hero-description">An upstairs room that never cools. Heat that cuts out halfway through the night. Start with what feels wrong, not a part number.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#comfort-selector">Find your starting point <Fragment set:html={icon('arrowUp',18)} /></a>
+        <a class="button button-quiet" href="/services/">Browse services <Fragment set:html={icon('arrow',18)} /></a>
+      </div>
+      <p class="hero-support">A fictional contractor concept. No appointments or quotes are sent.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-paper-label"><span>Inside a home</span><span>Airflow study / illustration</span></div>
+      <Fragment set:html={houseFigure()} />
+      <div class="hero-visual-caption"><p>Change between heating and cooling to see a simplified airflow path. This is not equipment telemetry.</p></div>
+    </div>
+  </div>
+</section>
