@@ -1,0 +1,69 @@
+---
+import { brand } from '../lib/content.js';
+import NeighborhoodStudy from './NeighborhoodStudy.astro';
+
+// Coverage is never inferred from a ZIP code or rendered before explicit approval.
+const showCoverage = brand.demo === false
+  && brand.coverageApproved === true
+  && Array.isArray(brand.serviceAreas)
+  && brand.serviceAreas.length > 0;
+---
+<section class="areas-editorial-hero" aria-labelledby="areas-heading">
+  <div class="container areas-editorial-grid">
+    <div class="areas-editorial-copy">
+      <h1 id="areas-heading">A visit starts<br />with <em>where.</em></h1>
+      <p>Before booking an HVAC visit, confirm that your address is covered and that a technician is available. This Atmos example has no real service territory.</p>
+      <a class="button areas-primary-action" href="/services/">Explore services</a>
+    </div>
+    <div class="areas-illustration">
+      <NeighborhoodStudy />
+    </div>
+  </div>
+</section>
+
+{showCoverage && (
+  <section class="areas-confirmed" aria-labelledby="confirmed-heading">
+    <div class="container">
+      <h2 id="confirmed-heading">Confirmed locations.</h2>
+      <ul>
+        {brand.serviceAreas.map(area => <li>{area}</li>)}
+      </ul>
+    </div>
+  </section>
+)}
+
+<section class="areas-next-steps" aria-labelledby="areas-next-heading">
+  <div class="container">
+    <div class="areas-next-heading">
+      <h2 id="areas-next-heading">What to check<br /><em>before you book.</em></h2>
+      <p>A real provider should verify the details with you before treating any appointment as confirmed.</p>
+    </div>
+    <div class="areas-detail-rows">
+      <div class="areas-detail-row">
+        <h3>The address</h3>
+        <p>Ask whether the exact street and ZIP code fall inside the business's current coverage area.</p>
+      </div>
+      <div class="areas-detail-row">
+        <h3>The time</h3>
+        <p>Check operating hours and available visits. An inquiry is not a confirmed appointment.</p>
+      </div>
+      <div class="areas-detail-row">
+        <h3>The work</h3>
+        <p>Describe the rooms, equipment and changes you've noticed so the next step is clear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="areas-editorial-close" aria-labelledby="areas-close-heading">
+  <div class="container areas-editorial-close-grid">
+    <div>
+      <h2 id="areas-close-heading">Start with<br />what feels wrong.</h2>
+      <p>Find a service guide or try the example request. Nothing is submitted or scheduled.</p>
+    </div>
+    <div class="areas-close-actions">
+      <a class="button button-citron" href="/services/">See service guides</a>
+      <a class="areas-close-link" href="/contact/#request">Preview a request</a>
+    </div>
+  </div>
+</section>

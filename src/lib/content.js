@@ -7,6 +7,7 @@ export const brand = {
   email: null,
   hours: null,
   serviceAreas: [],
+  coverageApproved: false,
   verifiedReviews: [],
   credentials: [],
   team: [],

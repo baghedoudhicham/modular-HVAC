@@ -22,7 +22,7 @@ Astro generates static HTML, with JavaScript only for accessible menu, illustrat
 - `/heating-cooling/` — repair/maintenance/replacement decision routes
 - `/services/` — all six service categories
 - `/services/[slug]/` — six **prerendered** detail pages: cooling, heating, heat-pumps, air-quality, maintenance, replacement
-- `/areas/` — ZIP input that never invents verified coverage
+- `/areas/` — practical coverage guidance without a fake ZIP checker or unverified locations
 - `/about/` — values and gated trust evidence
 - `/contact/` — accessible **demo-only** contact flow; no data is sent
 
@@ -35,7 +35,7 @@ Astro generates static HTML, with JavaScript only for accessible menu, illustrat
 | `src/components/*.astro` | Authored homepage sections and shared six-service detail template |
 | `src/lib/content.js` | CMS-ready business and service content records |
 | `src/lib/visuals.js` | Original house SVG, controlled UI graphics and shared navigation |
-| `src/lib/templates.js` | Remaining copy-first markup for company/contact/areas/heating pages, pending incremental migration |
+| `src/lib/templates.js` | Remaining legacy HTML templates for the heating/cooling decision route only; incremental Astro migration |
 | `src/scripts/interactions.js` | Progressive enhancement, no UI re-rendering or API calls |
 | `src/styles/global.css` | Original design tokens, typography and responsive system |
 
@@ -73,3 +73,7 @@ Pull request builds upload a short-lived `atmos-static-preview` artifact for man
 The two seasonal guides are now authored components: `SeasonalGuide.astro`, `SeasonPathCard.astro` and a reusable `SeasonRoomIllustration.astro`. Approved homeowner observations, page headings and guide URLs are centralized in `src/lib/content.js`; the SVGs are conceptual room illustrations, not engineering diagrams.
 
 The `brand.companyStory` record is deliberately unapproved and empty. A family or company story must be supported by approved first-party source material (origin, people, dates, images and claims), not inferred from a fictional brand. Keep the About page informational until this evidence is supplied. No CMS is installed; records can later be mapped to a small CMS without altering the static-route contract.
+
+## Service Areas / Pass 06
+
+The service-areas route now uses `AreasExperience.astro` and an original `NeighborhoodStudy.astro` illustration. It does not suggest that a fictional business covers a city, ZIP code, or street. Only explicit approval (`coverageApproved`), a non-demo business, and actual verified records permit a public coverage list. See `docs/AREAS-PASS-06.md`.

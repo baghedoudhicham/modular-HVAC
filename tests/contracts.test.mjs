@@ -58,9 +58,8 @@ test('nested Astro pages import existing local files', async()=>{
 
 
 test('portfolio intake has no native data submission or enabled action without scripts', async()=>{
- const {areasPage}=await import('../src/lib/templates.js');
+
  const contact=await read('../src/components/RequestPreviewForm.astro');
- const area=areasPage();
  assert.match(contact,/<form id="contact-form"/);
  assert.match(contact,/id="preview-request"[^>]*disabled/);
  assert.doesNotMatch(contact, /type="submit"/);
@@ -69,15 +68,11 @@ test('portfolio intake has no native data submission or enabled action without s
  assert.match(contact, /id="request-preview"[^>]*hidden/);
  assert.match(contact, /<fieldset/);
  assert.match(contact, /aria-describedby=/);
- assert.match(area, /id="area-check" role="group"/);
- assert.match(area, /data-area-check disabled/);
- assert.doesNotMatch(area, /<form id="area-check"/);
  const interactions=await read('../src/scripts/interactions.js');
  const preview=await read('../src/scripts/request-preview.js');
  assert.match(interactions,/initRequestPreview\(\{ routes \}\)/);
  assert.match(preview, /previewButton\?\.addEventListener\('click'/);
  assert.match(preview, /form\.addEventListener\('submit', event => event\.preventDefault\(\)\)/);
- assert.match(interactions, /areaButton\.disabled = false/);
 });
 
 test('all shared preview navigation is honest about demo-only contact', async()=>{
@@ -306,4 +301,25 @@ test('About page is authored Astro content with a verified-story gate',async()=>
  assert.match(art,/not a technical schematic/i);
  assert.equal(brand.companyStory.approved,false);
  assert.equal(brand.companyStory.origin,null);
+});
+
+test('Service Areas uses authored Astro modules without false ZIP coverage',async()=>{
+ const page=await read('../src/pages/areas.astro');
+ const body=await read('../src/components/AreasExperience.astro');
+ const illustration=await read('../src/components/NeighborhoodStudy.astro');
+ const legacy=await read('../src/lib/templates.js');
+ const interactions=await read('../src/scripts/interactions.js');
+ assert.match(page,/<AreasExperience\s*\/>/);
+ assert.doesNotMatch(page,/set:html/);
+ assert.doesNotMatch(legacy,/function areasPage/);
+ assert.match(body,/brand\.coverageApproved === true/);
+ assert.match(body,/brand\.demo === false/);
+ assert.match(body,/brand\.serviceAreas\.length > 0/);
+ assert.match(body,/\/services\//);
+ assert.match(body,/\/contact\/#request/);
+ assert.doesNotMatch(body,/zip-code|area-check|topo-pin|01\s*\/|fake map|coverage calculator/i);
+ assert.doesNotMatch(interactions,/zipForm|areaButton|area-result/);
+ assert.match(illustration,/not a geographic map or a claim of service coverage/);
+ assert.equal(brand.coverageApproved,false);
+ assert.deepEqual(brand.serviceAreas,[]);
 });

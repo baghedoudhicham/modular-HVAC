@@ -70,23 +70,6 @@ document.querySelectorAll('[data-comfort]').forEach(button => button.addEventLis
   panel.querySelector('.outcome-request').href = localRoute(route.contactHref);
 }));
 
-// No coverage data has been approved. Do not infer whether a ZIP is served.
-const zipForm = document.getElementById('area-check');
-const areaButton = zipForm?.querySelector('[data-area-check]');
-if (areaButton) areaButton.disabled = false;
-zipForm?.querySelector('[data-area-check]')?.addEventListener('click', () => {
-  const zip = zipForm.querySelector('input');
-  const target = document.getElementById('area-result');
-  if (!/^[0-9]{5}$/.test(zip.value.trim())) {
-    target.textContent = 'Please enter a valid five-digit US ZIP code.';
-    zip.setAttribute('aria-invalid', 'true');
-    zip.focus();
-    return;
-  }
-  zip.removeAttribute('aria-invalid');
-  target.textContent = `Coverage for ${zip.value.trim()} cannot be confirmed. No service areas have been verified for this demo.`;
-});
-
 // The demo intake is isolated so navigation and home interactions remain independent.
 initRequestPreview({ routes });
 

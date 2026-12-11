@@ -1,7 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { areasPage } from '../lib/templates.js';
+import AreasExperience from '../components/AreasExperience.astro';
 ---
-<SiteLayout title="Service areas" description="Coverage is unverified in this design demo; learn how to confirm service availability." activePath="/areas/">
-  <Fragment set:html={areasPage()} />
+<SiteLayout
+  title="Service areas"
+  description="Before scheduling residential HVAC service, confirm the provider's coverage and availability. Atmos is a fictional website example with no verified service locations."
+  activePath="/areas/"
+>
+  <AreasExperience />
 </SiteLayout>
