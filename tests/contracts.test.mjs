@@ -14,7 +14,7 @@ test('service cards and navigation use Astro canonical paths',async()=>{const ca
 test('browser-only scripts never send demo details anywhere',async()=>{
  for(const file of ['../src/scripts/interactions.js','../src/scripts/request-preview.js']){
    const script=await read(file);
-   assert.doesNotMatch(script,/fetch\\(|sendBeacon\\(|XMLHttpRequest\\(|localStorage|sessionStorage/);
+   assert.doesNotMatch(script,/fetch\(|sendBeacon\(|XMLHttpRequest\(|localStorage|sessionStorage/);
  }
  const preview=await read('../src/scripts/request-preview.js');
  assert.match(preview,/Nothing was submitted, saved on a server/);
