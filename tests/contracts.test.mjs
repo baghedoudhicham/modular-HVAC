@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { services, routes, brand, contactHref } from '../src/lib/content.js';
+import { services, routes, brand, contactHref, comfortChoices } from '../src/lib/content.js';
 import { houseFigure, header } from '../src/lib/visuals.js';
 const read=path=>readFile(new URL(path, import.meta.url),'utf8');
 test('six unique services generate six static slugs',()=>{assert.equal(services.length,6);assert.equal(new Set(services.map(x=>x.id)).size,6);});
@@ -165,4 +165,27 @@ test('Hosting deployment is guarded until all four hero artwork files are commit
   assert.match(script,/atmos-atmosphere\.webp/);
   assert.match(script,/atmos-garden\.webp/);
   assert.match(script,/Missing hero art:/);
+});
+
+test('Comfort selector binds four authored concerns to accessible choices, guidance and contextual requests',async()=>{
+  const source=await read('../src/components/ComfortSelector.astro');
+  const script=await read('../src/scripts/interactions.js');
+  assert.match(source,/class="comfort-choices"/);
+  assert.match(source,/data-comfort-state="warm"/);
+  assert.match(source,/role="group"/);
+  assert.match(source,/aria-pressed=/);
+  assert.match(source,/aria-live="polite"/);
+  assert.match(source,/outcome-link-label/);
+  assert.match(source,/outcome-request/);
+  assert.match(source,/not an equipment diagnosis/i);
+  assert.doesNotMatch(source,/arrowUp|icon\('arrow'/);
+  assert.match(script,/interfaceElement\.dataset\.comfortState = button\.dataset\.comfort/);
+  for(const choice of comfortChoices) assert.ok(routes[choice.key]?.contactHref?.includes('concern='));
+});
+test('Parallax is bounded, pointer-only and honors motion preference',async()=>{
+  const script=await read('../src/scripts/interactions.js');
+  assert.match(script,/!finePointer\.matches \|\| heroParallax/);
+  assert.match(script,/depth \* 5/);
+  assert.match(script,/centerOffset \* 6/);
+  assert.match(script,/motionPreference\.matches/);
 });
