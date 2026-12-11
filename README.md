@@ -54,7 +54,7 @@ This repository targets Firebase Hosting project `atmos-hvac` for the fictional 
 - `firebase.json` serves the `dist/` output and sets a noindex response header.
 - `.firebaserc` selects the public project ID (not deployment authorization).
 - `npm run check && npm run build && node scripts/verify-firebase-build.mjs` validates the static output.
-- `.github/workflows/deploy-firebase.yml` is **manual-only** and requires an authorized GitHub secret named `FIREBASE_SERVICE_ACCOUNT_ATMOS_HVAC`. Never put the service-account JSON in code, chat, or version control.
+- `.github/workflows/deploy-firebase.yml` deploys automatically after a passing main-branch quality run and also supports a manual fallback; it requires an authorized GitHub secret named `FIREBASE_SERVICE_ACCOUNT_ATMOS_HVAC`. Never put the service-account JSON in code, chat, or version control.
 - Set up the default Firebase Hosting site in the Firebase console if it doesn't exist, then authorize the GitHub Action using least-privileged credentials. Firebase CLI's `firebase init hosting:github` can provision the service account and a GitHub secret, but review any generated workflow before adopting it.
 - Alternatively, from an already authenticated local Firebase CLI: `npm run build && node scripts/verify-firebase-build.mjs && firebase deploy --only hosting --project atmos-hvac`.
 
@@ -66,4 +66,10 @@ This is still a **fictional site**: no service coverage, credentials, customer r
 
 The homepage and six service guides now compose real Astro sections rather than duplicated HTML-string templates. `ui/SectionLabel` and `ui/ServiceCard` provide reusable primitives, and `src/lib/types.ts` documents each service record. Service-directory modules reuse exactly the same cards as the homepage; heating and cooling lead, followed by four secondary services. The house cutaway remains the original visual anchor and does not represent live telemetry. More specific copy replaces generic slogans and fake measurement badges.
 
-Pull request builds upload a short-lived `atmos-static-preview` artifact for manual screenshot/keyboard review. Publishing to Firebase remains manual-only; no PR pushes change the live site.
+Pull request builds upload a short-lived `atmos-static-preview` artifact for manual screenshot/keyboard review. Publishing to Firebase is gated behind a successful merge-to-main quality run; PR pushes themselves do not deploy.
+
+## Seasonal pathway / Pass 03
+
+The two seasonal guides are now authored components: `SeasonalGuide.astro`, `SeasonPathCard.astro` and a reusable `SeasonRoomIllustration.astro`. Approved homeowner observations, page headings and guide URLs are centralized in `src/lib/content.js`; the SVGs are conceptual room illustrations, not engineering diagrams.
+
+The `brand.companyStory` record is deliberately unapproved and empty. A family or company story must be supported by approved first-party source material (origin, people, dates, images and claims), not inferred from a fictional brand. Keep the About page informational until this evidence is supplied. No CMS is installed; records can later be mapped to a small CMS without altering the static-route contract.

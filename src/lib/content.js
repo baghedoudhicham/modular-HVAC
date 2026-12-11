@@ -14,6 +14,16 @@ export const brand = {
   schedulingEndpoint: null,
   contactEndpoint: null,
   demo: true,
+  // An actual family/company origin must be provided and approved by the owner.
+  // Never infer founders, generations, credentials or dates from the design brief.
+  companyStory: {
+    approved: false,
+    origin: null,
+    familyInvolvement: null,
+    people: [],
+    sourceNotes: [],
+    media: [],
+  },
 };
 
 export const nav = [
@@ -48,6 +58,29 @@ export function contactHref({service='', concern='', intent=''}={}) {
   if (intent) query.set('intent', intent);
   return `/contact/${query.size ? `?${query}` : ''}#request`;
 }
+
+
+/** Authored seasonal pathways, reusable without a CMS or fabricated service promises. */
+export const seasonalPaths = [
+  {
+    id: 'heating',
+    service: 'heating',
+    title: 'The heat isn’t holding.',
+    description: 'Cold rooms, unusual cycling, or a system that won’t start? Record what changes before a professional evaluates the cause.',
+    observations: ['Rooms stay cold', 'Heating cuts in and out', 'Airflow seems weak'],
+    href: '/services/heating/',
+    action: 'Explore heating',
+  },
+  {
+    id: 'cooling',
+    service: 'cooling',
+    title: 'The AC can’t keep up.',
+    description: 'A warm upstairs room or reduced airflow can mean different things. See what to note, and what an assessment may involve.',
+    observations: ['Rooms stay warm', 'Airflow feels reduced', 'Cooling is inconsistent'],
+    href: '/services/cooling/',
+    action: 'Explore cooling',
+  },
+];
 
 export const routes = {
   warm: { service: 'cooling', concern: 'warm', intent: 'repair', contactHref: contactHref({service:'cooling', concern:'warm', intent:'repair'}), title: 'It feels too warm.', eyebrow: 'COOLING PATH', explanation: 'Start with the cooling page. It explains common observations and what a professional assessment might involve.', href: '/services/cooling/', link: 'Explore cooling' },

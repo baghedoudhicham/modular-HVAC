@@ -1,0 +1,56 @@
+---
+interface Props { variant: 'heating' | 'cooling' }
+const { variant } = Astro.props;
+const isHeating = variant === 'heating';
+const prefix = `season-room-${variant}`;
+---
+<svg class:list={['season-room-visual', `season-room-${variant}`]} viewBox="0 0 700 378" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${prefix}-wall`} x1="120" y1="25" x2="595" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color={isHeating ? '#FBE8D1' : '#D5F4ED'}/>
+      <stop offset="1" stop-color={isHeating ? '#EEA982' : '#5AAEB1'}/>
+    </linearGradient>
+    <linearGradient id={`${prefix}-window`} x1="295" y1="75" x2="315" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color={isHeating ? '#A5BED4' : '#B5E8F1'}/>
+      <stop offset="1" stop-color={isHeating ? '#E1E8E9' : '#E9F8F2'}/>
+    </linearGradient>
+    <linearGradient id={`${prefix}-flow`} x1="275" y1="128" x2="492" y2="281" gradientUnits="userSpaceOnUse">
+      <stop stop-color={isHeating ? '#DA584A' : '#B4F8E9'}/>
+      <stop offset="1" stop-color={isHeating ? '#FFCF6C' : '#45C9D1'}/>
+    </linearGradient>
+    <filter id={`${prefix}-shadow`} x="-20%" y="-20%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <!-- Architectural study, intentionally conceptual rather than an equipment diagram. -->
+  <ellipse cx="340" cy="337" rx="282" ry="23" fill="#162E36" fill-opacity=".12" filter={`url(#${prefix}-shadow)`}/>
+  <path d="M83 260 337 322 652 240 401 183Z" fill={isHeating ? '#E6A57C' : '#337785'}/>
+  <path d="M83 260 337 322v22L83 282v-22Zm254 62 315-82v22l-315 82v-22Z" fill={isHeating ? '#B9775E' : '#275763'}/>
+  <path d="M83 85 398 30v179L83 260V85Z" fill={`url(#${prefix}-wall)`}/>
+  <path d="m398 30 254 57v153l-254-31V30Z" fill={isHeating ? '#FAD9C1' : '#9CD5D1'}/>
+  <path d="m83 260 315-51 254 31" stroke={isHeating ? '#B46C55' : '#2D7379'} stroke-width="5"/>
+  <path d="M398 30v179" stroke={isHeating ? '#BC8B76' : '#65A8A8'} stroke-width="6"/>
+  <path d="m158 114 155-29v114l-155 30V114Z" fill={`url(#${prefix}-window)`} stroke={isHeating ? '#BB8C7E' : '#458C94'} stroke-width="7"/>
+  <path d="m236 100v115m-78-50 155-29" stroke={isHeating ? '#BB8C7E' : '#458C94'} stroke-width="5"/>
+  {isHeating
+    ? <path d="m165 159 141-26M165 177l141-26" stroke="#F5F7FC" stroke-opacity=".66" stroke-width="3" stroke-linecap="round"/>
+    : <path d="m170 179 64-60m-25 69 92-89" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>}
+  <path d="m480 89 111 24v23l-111-23V89Z" fill={isHeating ? '#5B4149' : '#234E60'}/>
+  <path d="m492 103 84 18" stroke={isHeating ? '#FDE4C6' : '#C4EEE6'} stroke-width="3" stroke-linecap="round"/>
+  <path d="m492 111 84 18" stroke={isHeating ? '#FDE4C6' : '#C4EEE6'} stroke-width="2" stroke-linecap="round"/>
+  <!-- Air paths: visual explanation of direction only; no rates or diagnostic values. -->
+  <g class="season-room-air" stroke={`url(#${prefix}-flow)`} stroke-linecap="round">
+    <path d="M538 135C539 169 492 185 481 212c-12 31 10 40 34 43" stroke-width="12"/>
+    <path d="M518 133c-2 31-41 52-54 78-11 23-6 40 11 56" stroke-width="6" opacity=".76"/>
+    <path d="M551 142c5 31-11 47-37 69-11 10-17 23-14 34" stroke-width="4" opacity=".76"/>
+  </g>
+  <!-- Distinct, low-detail furniture silhouettes anchor the illustration in a home. -->
+  <path d="m228 244 123-22 69 17-124 26-68-21Z" fill={isHeating ? '#B57064' : '#23616C'}/>
+  <path d="m228 244 68 21v39l-68-20v-40Zm68 21 124-26v39l-124 26v-39Z" fill={isHeating ? '#784852' : '#174A5C'}/>
+  <path d="m240 238 109-20 58 14-110 22-57-16Z" fill={isHeating ? '#F2D7BC' : '#E6F5ED'}/>
+  <path d="m240 238 57 16v18l-57-16v-18Zm57 16 110-22v17l-110 23v-18Z" fill={isHeating ? '#D9B69E' : '#B7DAD6'}/>
+  <path d="m476 283 48-11 49 14-48 13-49-16Z" fill={isHeating ? '#8D605A' : '#1A5866'}/>
+  <path d="m525 299-1 33" stroke={isHeating ? '#8D605A' : '#1A5866'} stroke-width="8" stroke-linecap="round"/>
+  <path d="M555 265v27m-24-15 47-9" stroke={isHeating ? '#5F4B4B' : '#1B5862'} stroke-width="5" stroke-linecap="round"/>
+  <path d="M93 270c40-8 68-12 101-15" stroke={isHeating ? '#FBE8D1' : '#8FC9C8'} stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+</svg>

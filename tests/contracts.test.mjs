@@ -189,3 +189,34 @@ test('Parallax is bounded, pointer-only and honors motion preference',async()=>{
   assert.match(script,/centerOffset \* 6/);
   assert.match(script,/motionPreference\.matches/);
 });
+
+test('Seasonal paths remain two real service guides with no fabricated promises', async()=>{
+  const {seasonalPaths,brand}=await import('../src/lib/content.js');
+  assert.deepEqual(seasonalPaths.map(p=>p.id),['heating','cooling']);
+  assert.deepEqual(seasonalPaths.map(p=>p.href),['/services/heating/','/services/cooling/']);
+  for(const path of seasonalPaths){
+    assert.equal(path.service,path.id);
+    assert.equal(path.observations.length,3);
+    assert.doesNotMatch(path.description,/guarantee|same.day|licensed|save money|free estimate/i);
+  }
+  assert.equal(brand.companyStory.approved,false);
+  assert.equal(brand.companyStory.origin,null);
+  assert.deepEqual(brand.companyStory.people,[]);
+});
+test('Seasonal layouts are authored Astro sections with responsive SVG art and a single guide link',async()=>{
+  const section=await read('../src/components/SeasonalGuide.astro');
+  const card=await read('../src/components/SeasonPathCard.astro');
+  const visual=await read('../src/components/SeasonRoomIllustration.astro');
+  const css=await read('../src/styles/global.css');
+  assert.match(section,/<section class="seasonal-section seasonal-editorial seasonal-v3"/);
+  assert.match(section,/seasonalPaths\.map/);
+  assert.match(card,/<a class:list=/);
+  assert.match(card,/href=\{path\.href\}/);
+  assert.match(card,/<SeasonRoomIllustration/);
+  assert.match(card,/observations\.map/);
+  assert.doesNotMatch(card,/arrowUp|icon\('arrow'\)|radial-chart|savings/);
+  assert.match(visual,/aria-hidden="true"/);
+  assert.match(visual,/Air paths: visual explanation/);
+  assert.match(css,/@media\(max-width:390px\)/);
+  assert.match(css,/\.seasonal-v3 \.(?:season-path|season-path-copy)/);
+});
