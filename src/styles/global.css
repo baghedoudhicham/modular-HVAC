@@ -377,3 +377,65 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   .comfort-v2 .comfort-choice,.comfort-v2 .comfort-room,.comfort-v2 .comfort-spot{transition:none!important}
 }
 
+
+
+/* Pass 03 — Seasons are architectural editorial studies, not generic gradient cards.
+   Keep art, evidence and CTA in one native link per guide. */
+.seasonal-v3{background:#e0ede6;padding:clamp(84px,9vw,136px) 0 clamp(90px,9vw,132px)}
+.seasonal-v3-heading{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,.55fr);align-items:end;gap:clamp(28px,5vw,74px);margin:0 0 clamp(36px,5vw,62px)}
+.seasonal-v3-heading h2{font-family:var(--heading);font-weight:700;font-size:clamp(2.8rem,5.2vw,5.25rem);line-height:.99;letter-spacing:-.06em;margin:0;max-width:15ch}
+.seasonal-v3-heading h2 em{color:#19776E;font-style:normal}
+.seasonal-v3-heading>p{font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.65;color:#435E5F;margin:0;max-width:32ch}
+.seasonal-v3-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.7vw,24px)}
+.seasonal-v3 .season-path{display:grid;grid-template-rows:minmax(0,1.05fr) minmax(0,.95fr);text-decoration:none;color:inherit;border-radius:19px;min-width:0;min-height:640px;overflow:hidden;border:1px solid #00000014;transition:transform .22s ease,box-shadow .22s ease;isolation:isolate}
+.seasonal-v3 .season-path-heating{background:#F5BC9F;color:#3D2638}
+.seasonal-v3 .season-path-cooling{background:#255661;color:#F1F8F4}
+.seasonal-v3 .season-path:hover{transform:translateY(-4px);box-shadow:0 18px 34px #203e371c}
+.seasonal-v3 .season-path:focus-visible{outline:3px solid #84D6BE;outline-offset:5px}
+.seasonal-v3 .season-path-figure{display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;min-height:285px;padding:12px clamp(10px,2vw,28px) 0}
+.seasonal-v3 .season-path-figure:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 55% 47%,#FFECD45a,transparent 80%);pointer-events:none}
+.seasonal-v3 .season-path-cooling .season-path-figure:before{background:radial-gradient(ellipse 65% 60% at 55% 45%,#8BDAD435,transparent 80%)}
+.seasonal-v3 .season-room-visual{width:100%;max-width:630px;height:auto;overflow:visible;position:relative;z-index:1;transform:translateY(8px);transition:transform .35s ease}
+.seasonal-v3 .season-path:is(:hover,:focus-visible) .season-room-visual{transform:translateY(1px)}
+.seasonal-v3 .season-room-air{transition:opacity .2s ease;opacity:.87}
+.seasonal-v3 .season-path:is(:hover,:focus-visible) .season-room-air{opacity:1}
+.seasonal-v3 .season-path-copy{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,43px);position:relative;z-index:1}
+.seasonal-v3 .season-path-copy h3{font-family:var(--heading);font-weight:700;font-size:clamp(2.4rem,4.5vw,4.7rem);line-height:.99;letter-spacing:-.055em;margin:0 0 17px;max-width:13ch;text-wrap:balance}
+.seasonal-v3 .season-path-copy p{font-size:clamp(.99rem,1.2vw,1.08rem);line-height:1.57;max-width:42ch;margin:0 0 19px;color:inherit;opacity:.92}
+.seasonal-v3 .season-path-copy ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 26px;max-width:95%}
+.seasonal-v3 .season-path-copy li{font-size:.82rem;line-height:1.32;border-bottom:1px solid currentColor;padding:0 0 5px;opacity:.84}
+.seasonal-v3 .season-path-action{margin-top:auto;font-size:.94rem;font-weight:700;border-radius:100px;padding:14px 19px;border:1.5px solid currentColor;min-height:46px;display:inline-flex;align-items:center}
+.seasonal-v3 .season-path-heating .season-path-action{background:#3D2638;color:white;border-color:#3D2638}
+.seasonal-v3 .season-path-cooling .season-path-action{background:#C7EFCB;color:#173C46;border-color:#C7EFCB}
+.seasonal-v3 .seasonal-v3-note{max-width:78ch;margin:22px 0 0;font-size:.78rem;line-height:1.5;color:#4c6662}
+@media(max-width:1000px){
+  .seasonal-v3-heading{grid-template-columns:1fr;gap:22px}
+  .seasonal-v3-heading>p{max-width:48ch}
+  .seasonal-v3 .season-path{min-height:615px;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  .seasonal-v3 .season-path-copy{padding:24px}
+  .seasonal-v3 .season-path-copy h3{font-size:clamp(2.3rem,4.6vw,3.8rem)}
+  .seasonal-v3 .season-path-copy li{font-size:.76rem}
+}
+@media(max-width:760px){
+  .seasonal-v3{padding-block:76px 86px}
+  .seasonal-v3-heading h2{font-size:clamp(2.9rem,8vw,4.4rem)}
+  .seasonal-v3-grid{grid-template-columns:1fr;gap:18px}
+  .seasonal-v3 .season-path{min-height:0;grid-template-rows:auto auto}
+  .seasonal-v3 .season-path-figure{min-height:235px;padding:10px 15px 0}
+  .seasonal-v3 .season-room-visual{max-width:530px}
+  .seasonal-v3 .season-path-copy{padding:24px 30px 30px}
+  .seasonal-v3 .season-path-copy h3{font-size:clamp(2.6rem,7vw,4rem)}
+  .seasonal-v3 .season-path-copy ul{margin-bottom:24px}
+}
+@media(max-width:390px){
+  .seasonal-v3-heading h2{font-size:clamp(2.5rem,10.5vw,3rem)}
+  .seasonal-v3 .season-path-figure{min-height:170px;padding:12px 5px 0}
+  .seasonal-v3 .season-path-copy{padding:22px}
+  .seasonal-v3 .season-path-copy h3{font-size:clamp(2.25rem,10vw,2.8rem)}
+  .seasonal-v3 .season-path-copy ul{gap:7px 11px}
+  .seasonal-v3 .season-path-copy li{font-size:.73rem}
+  .seasonal-v3 .season-path-action{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .seasonal-v3 .season-path,.seasonal-v3 .season-room-visual,.seasonal-v3 .season-room-air{transition:none!important;transform:none!important}
+}

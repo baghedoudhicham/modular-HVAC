@@ -1,25 +1,16 @@
 ---
-import { icon } from '../lib/visuals.js';
-import SectionLabel from './ui/SectionLabel.astro';
+import { seasonalPaths } from '../lib/content.js';
+import SeasonPathCard from './SeasonPathCard.astro';
 ---
-<section class="seasonal-section seasonal-editorial" aria-labelledby="seasons-heading">
+<section class="seasonal-section seasonal-editorial seasonal-v3" aria-labelledby="seasons-heading">
   <div class="container">
-    <div class="section-heading compact-heading">
-      <SectionLabel text="Heating & cooling" />
-      <div class="heading-duo">
-        <h2 id="seasons-heading">Two seasons.<br /><em>Two ways to start.</em></h2>
-        <p>A house that won't warm up needs a different conversation than one that won't cool down.</p>
-      </div>
+    <div class="seasonal-v3-heading">
+      <h2 id="seasons-heading">When the season changes,<br /><em>so does the question.</em></h2>
+      <p>Heating and cooling can feel similar when a room isn’t comfortable. Start with the symptom, not a guess at the cause.</p>
     </div>
-    <div class="seasonal-grid">
-      <a href="/services/heating/" class="season-card season-heating">
-        <div class="season-card-top"><span>HEATING</span><span aria-hidden="true"><Fragment set:html={icon('arrowUp',22)} /></span></div>
-        <div class="season-card-bottom"><p class="season-card-symptom">Cold rooms / short cycling / no heat</p><h3>The heat<br />isn't holding.</h3><p>What to notice before asking someone to inspect the system.</p></div>
-      </a>
-      <a href="/services/cooling/" class="season-card season-cooling">
-        <div class="season-card-top"><span>COOLING</span><span aria-hidden="true"><Fragment set:html={icon('arrowUp',22)} /></span></div>
-        <div class="season-card-bottom"><p class="season-card-symptom">Warm air / weak flow / uneven rooms</p><h3>The AC<br />can't keep up.</h3><p>Understand the concern, then find the right next step.</p></div>
-      </a>
+    <div class="seasonal-v3-grid">
+      {seasonalPaths.map(path => <SeasonPathCard path={path} />)}
     </div>
+    <p class="seasonal-v3-note">Illustrated room studies only. Symptoms are not a diagnosis; equipment, safety and repairs need a qualified professional.</p>
   </div>
 </section>

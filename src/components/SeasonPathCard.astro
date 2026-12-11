@@ -1,0 +1,28 @@
+---
+import SeasonRoomIllustration from './SeasonRoomIllustration.astro';
+interface SeasonalPath {
+  id: string;
+  service: string;
+  title: string;
+  description: string;
+  observations: string[];
+  href: string;
+  action: string;
+}
+interface Props { path: SeasonalPath }
+const { path } = Astro.props;
+const illustrationVariant: 'heating' | 'cooling' = path.id === 'heating' ? 'heating' : 'cooling';
+---
+<a class:list={['season-path', `season-path-${path.id}`]} href={path.href} aria-label={`${path.action}: ${path.title}`}>
+  <div class="season-path-figure">
+    <SeasonRoomIllustration variant={illustrationVariant} />
+  </div>
+  <div class="season-path-copy">
+    <h3>{path.title}</h3>
+    <p>{path.description}</p>
+    <ul aria-label="Examples of what you might notice">
+      {path.observations.map(observation => <li>{observation}</li>)}
+    </ul>
+    <span class="season-path-action">{path.action}</span>
+  </div>
+</a>
