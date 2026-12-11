@@ -33,6 +33,12 @@ for (const service of services) {
   assert.ok(html.includes('What a visit could involve'));
 }
 
+const areas = await readFile('dist/areas/index.html', 'utf8');
+assert.match(areas, /A visit starts/);
+assert.match(areas, /What to check/);
+assert.match(areas, /not a geographic map or a claim of service coverage/);
+assert.doesNotMatch(areas,/id="zip-code"|id="area-check"|data-area-check|LOCATION \/ TO BE CONFIRMED/);
+assert.doesNotMatch(areas, /Confirmed locations/);
 const about = await readFile('dist/about/index.html', 'utf8');
 assert.match(about, /Home comfort/);
 assert.match(about, /Start with the room/);
