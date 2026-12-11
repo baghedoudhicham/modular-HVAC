@@ -20,3 +20,11 @@ The accessible Library copy of `design-distinct-web` is **v0.1.0**, not the requ
 - Browser: 1440 / 834 / 390 / 320px and 200% zoom; no horizontal scroll; link targets; image scaling; focus ring and reduced-motion behavior.
 - SEO/GEO/AEO: server-rendered descriptive heading, accurate crawlable body copy and real service URLs; retain `noindex` while fictional and never add unverified LocalBusiness JSON-LD.
 - Defer family-story publication, review claims, service areas, phone/booking and CMS connection until first-party evidence is approved.
+
+## Pass 03 verified evidence
+- GitHub Actions build for commit `ce042bd2eff6331b43b20d62ecd8a4565e7eaf81`, run https://github.com/baghedoudhicham/modular-HVAC/actions/runs/48826336273: **35/35 Node tests, 0 Astro errors/warnings, 12 generated pages, Firebase and Pages output verification passed**.
+- Inspected the **exact CI-generated static HTML + CSS** in isolated Chromium at 1440, 834, 390, and 320 CSS pixels. At every width: both authored SVGs present, correct heating/cooling guide URLs, no document horizontal overflow, no script errors, no headline content overflow, and cards keyboard-focusable.
+- Tested reduced motion on all four widths: hover transforms remain disabled.
+- No external Fontshare requests were permitted in the isolated renderer; type loaded through local fallbacks, so hosted-font wrapping still needs live browser verification.
+- Section-element screenshots can show a fixed skip link as a stitching artifact. A separate viewport check confirmed the real skip link stays offscreen unless focused (`top: -90px`, not active).
+- No new customer evidence, family history, prices or appointments were invented. No PR deployment.
