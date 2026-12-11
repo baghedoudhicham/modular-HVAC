@@ -1,7 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { aboutPage } from '../lib/templates.js';
+import AboutExperience from '../components/AboutExperience.astro';
 ---
-<SiteLayout title="Our approach" description="How understandable service and verified trust evidence can make home comfort less stressful." activePath="/about/">
-  <Fragment set:html={aboutPage()} />
+<SiteLayout
+  title="Our approach"
+  description="Explore the Atmos home comfort concept: service information that starts with what homeowners notice and explains the next step without making unsupported claims."
+  activePath="/about/"
+>
+  <AboutExperience />
 </SiteLayout>

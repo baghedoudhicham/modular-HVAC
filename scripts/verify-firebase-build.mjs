@@ -33,6 +33,11 @@ for (const service of services) {
   assert.ok(html.includes('What a visit could involve'));
 }
 
+const about = await readFile('dist/about/index.html', 'utf8');
+assert.match(about, /Home comfort/);
+assert.match(about, /Start with the room/);
+assert.match(about, /Try the request preview/);
+assert.doesNotMatch(about, /GOOD SERVICE IS CLEAR SERVICE|Awaiting licensed, verified company assets|01 \/ LISTEN/);
 const contact = await readFile('dist/contact/index.html', 'utf8');
 assert.match(contact, /nothing is sent to a contractor/i);
 assert.match(contact, /id="preview-request"/);
