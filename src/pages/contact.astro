@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { contactPage } from '../lib/templates.js';
+import ContactJourney from '../components/ContactJourney.astro';
 ---
-<SiteLayout title="Request service" description="A non-operational demonstration of accessible HVAC service and estimate request intake." activePath="/contact/">
-  <Fragment set:html={contactPage()} />
+<SiteLayout title="Preview a service request" description="Explore a fictional HVAC service request step by step. This is a local-only demonstration: no quote, appointment, or dispatch." activePath="/contact/">
+  <ContactJourney />
 </SiteLayout>

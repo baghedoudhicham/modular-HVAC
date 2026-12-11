@@ -36,4 +36,10 @@ for (const service of services) {
 const contact = await readFile('dist/contact/index.html', 'utf8');
 assert.match(contact, /nothing is sent to a contractor/i);
 assert.match(contact, /id="preview-request"/);
+assert.match(contact, /id="request-preview"/);
+assert.match(contact, /id="fill-sample"/);
+assert.match(contact, /id="request-context"/);
+assert.match(contact, /Preview example request/);
+assert.doesNotMatch(contact, /<form[^>]*action=/);
+assert.doesNotMatch(contact, /type="submit"/);
 console.log(`Firebase Hosting output verified: ${routes.length} static routes and demo-only contact.`);

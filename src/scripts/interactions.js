@@ -1,4 +1,5 @@
 import { routes } from '../lib/content.js';
+import { initRequestPreview } from './request-preview.js';
 import { icon } from '../lib/visuals.js';
 
 // Prefix links created after load when hosted as a GitHub Pages project site.
@@ -86,62 +87,8 @@ zipForm?.querySelector('[data-area-check]')?.addEventListener('click', () => {
   target.textContent = `Coverage for ${zip.value.trim()} cannot be confirmed. No service areas have been verified for this demo.`;
 });
 
-// The intake is a local validation demonstration: no fetch, storage, dispatch, or analytics.
-const contactForm = document.getElementById('contact-form');
-if (contactForm) {
-  const previewButton = document.getElementById('preview-request');
-  if (previewButton) previewButton.disabled = false;
-  // Defense in depth: browser navigation must never submit example details.
-  contactForm.addEventListener('submit', e => e.preventDefault());
-  const params = new URLSearchParams(location.search);
-  const route = Object.hasOwn(routes, params.get('concern')) ? routes[params.get('concern')] : null;
-  const topicField = contactForm.querySelector('#customer-service');
-  const typeField = contactForm.querySelector('#request-type');
-  const requestedTopic = route?.service || params.get('service');
-  const requestedType = route?.intent || params.get('intent');
-  const knownTopic = requestedTopic && [...topicField.options].some(o => o.value === requestedTopic);
-  const knownType = requestedType && [...typeField.options].some(o => o.value === requestedType);
-  if (knownTopic) topicField.value = requestedTopic;
-  if (knownType) typeField.value = requestedType;
-  else if (requestedTopic === 'replacement') typeField.value = 'estimate';
-  else if (requestedTopic === 'maintenance') typeField.value = 'maintenance';
-
-  if (knownTopic || route) {
-    const context = document.getElementById('request-context');
-    const title = document.getElementById('request-context-title');
-    title.textContent = route?.title || `From the ${topicField.selectedOptions[0].text} guide`;
-    context.hidden = false;
-  }
-
-  const status = document.getElementById('contact-status');
-  const fields = [...contactForm.querySelectorAll('input, select, textarea')];
-  for (const field of fields) {
-    for (const type of ['input', 'change']) field.addEventListener(type, () => {
-      if (field.checkValidity()) {
-        field.removeAttribute('aria-invalid');
-        field.removeAttribute('aria-describedby');
-      }
-      status.textContent = '';
-      delete status.dataset.state;
-    });
-  }
-  previewButton?.addEventListener('click', () => {
-    const invalid = fields.find(field => !field.checkValidity());
-    if (invalid) {
-      invalid.setAttribute('aria-invalid', 'true');
-      invalid.setAttribute('aria-describedby', 'contact-status');
-      status.dataset.state = 'error';
-      const label = invalid.labels?.[0]?.textContent?.replace('*', '').trim() || 'This field';
-      status.textContent = invalid.type === 'checkbox'
-        ? 'Please acknowledge that this is a demo before previewing.'
-        : `Please check ${label.toLowerCase()} and use sample information.`;
-      invalid.focus();
-      return;
-    }
-    status.dataset.state = 'success';
-    status.textContent = 'Preview complete. Nothing was submitted, saved on a server, dispatched, or scheduled. This was only a local form-validation example.';
-  });
-}
+// The demo intake is isolated so navigation and home interactions remain independent.
+initRequestPreview({ routes });
 
 /* The hero uses transformed image layers, never simulated sensor readings.
  * Motion is subtle and optional. When reduced motion is requested, all layers
