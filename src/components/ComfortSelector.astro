@@ -1,7 +1,7 @@
 ---
 import { routes, comfortChoices } from '../lib/content.js';
 
-const glyphs = {
+const glyphs: Record<string,string> = {
   warm: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 4v8m0 24v8M4 24h8m24 0h8M10 10l6 6m16 16 6 6m0-28-6 6M16 32l-6 6"/></svg>',
   cold: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5v38M7.55 14.5l32.9 19M7.55 33.5l32.9-19M19 10l5 5 5-5M19 38l5-5 5 5M9 22l7-2-2-7m25 13-7 2 2 7M14 35l2-7-7-2m30-13-2 7 7 2"/></svg>',
   uneven: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="7" width="17" height="15" rx="4"/><rect x="26" y="7" width="17" height="15" rx="4"/><rect x="5" y="26" width="17" height="15" rx="4"/><rect x="26" y="26" width="17" height="15" rx="4"/><path d="M11 15h5m17 19h4M34 12v6M11 34h5"/></svg>',
