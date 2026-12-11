@@ -61,6 +61,15 @@ export function contactHref({service='', concern='', intent=''}={}) {
 
 
 /** Authored seasonal pathways, reusable without a CMS or fabricated service promises. */
+
+/** Editorially managed request categories; no CRM or CMS dependency. */
+export const requestIntents = [
+  { id: 'repair', label: 'Repair or troubleshooting' },
+  { id: 'maintenance', label: 'Routine maintenance' },
+  { id: 'estimate', label: 'Replacement or installation estimate' },
+  { id: 'unsure', label: 'Help deciding' },
+];
+
 export const seasonalPaths = [
   {
     id: 'heating',

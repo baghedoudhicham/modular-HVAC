@@ -1,0 +1,84 @@
+---
+import { services, requestIntents } from '../lib/content.js';
+---
+<div class="contact-form-panel contact-form-v2" id="request">
+  <h2 id="request-form-heading">Build a sample request.</h2>
+  <p class="form-demo-notice" id="demo-form-info"><strong>Use made-up details only.</strong> Nothing is sent to a contractor, saved on this site's server, dispatched, or scheduled. Your browser may retain autofill values. No real quote or appointment results from this preview.</p>
+  <div class="request-context" id="request-context" hidden>
+    <strong id="request-context-title"></strong>
+    <p>The topic below has been preselected from your guide. You can change it.</p>
+  </div>
+  <form id="contact-form" autocomplete="off" aria-labelledby="request-form-heading" aria-describedby="demo-form-info" novalidate>
+    <fieldset class="request-group">
+      <legend>What you need help with</legend>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="customer-service">Service topic <span aria-hidden="true">*</span></label>
+          <select id="customer-service" required aria-describedby="customer-service-error">
+            <option value="">Select a service</option>
+            {services.map(service => <option value={service.id}>{service.title}</option>)}
+            <option value="unsure">I'm not sure</option>
+          </select>
+          <span id="customer-service-error" class="field-error" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="request-type">Request type <span aria-hidden="true">*</span></label>
+          <select id="request-type" required aria-describedby="request-type-error">
+            <option value="">Choose an option</option>
+            {requestIntents.map(intent => <option value={intent.id}>{intent.label}</option>)}
+          </select>
+          <span id="request-type-error" class="field-error" hidden></span>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="customer-message">What have you noticed? <span aria-hidden="true">*</span></label>
+        <textarea id="customer-message" rows="4" required minlength="10" placeholder="For example, the upstairs room stays warm even when cooling is on." aria-describedby="customer-message-error"></textarea>
+        <span id="customer-message-error" class="field-error" hidden></span>
+      </div>
+    </fieldset>
+    <fieldset class="request-group request-group-sample">
+      <legend>Sample contact details</legend>
+      <div class="request-group-heading">
+        <p>These fields show what a provider would eventually need. They are not connected to a real business.</p>
+        <button type="button" id="fill-sample" class="sample-fill-button" disabled>Use fictional details</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="customer-name">Example name <span aria-hidden="true">*</span></label>
+          <input id="customer-name" type="text" placeholder="Alex Sample" required minlength="2" autocomplete="off" aria-describedby="customer-name-error" />
+          <span id="customer-name-error" class="field-error" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="customer-email">Example email <span aria-hidden="true">*</span></label>
+          <input id="customer-email" type="email" placeholder="alex@example.com" required autocomplete="off" aria-describedby="customer-email-error" />
+          <span id="customer-email-error" class="field-error" hidden></span>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="customer-zip">Example US ZIP code <span aria-hidden="true">*</span></label>
+          <input id="customer-zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="00000 — example only" required autocomplete="off" aria-describedby="customer-zip-help customer-zip-error" />
+          <p id="customer-zip-help" class="field-hint">A five-digit demonstration value does not verify coverage.</p>
+          <span id="customer-zip-error" class="field-error" hidden></span>
+        </div>
+      </div>
+    </fieldset>
+    <label class="consent-label" for="demo-understanding">
+      <input id="demo-understanding" type="checkbox" required aria-describedby="demo-understanding-error" />
+      <span>I understand this is a local example. No request is submitted or scheduled. <span aria-hidden="true">*</span></span>
+    </label>
+    <span id="demo-understanding-error" class="field-error" hidden></span>
+    <button type="button" id="preview-request" class="button button-primary full-width" disabled>Preview example request</button>
+    <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+    <noscript><p class="form-status">This preview requires JavaScript; nothing can be submitted or scheduled without it.</p></noscript>
+  </form>
+  <section id="request-preview" class="request-preview" aria-labelledby="request-preview-heading" tabindex="-1" hidden>
+    <p class="request-preview-kind">On-page example only</p>
+    <h3 id="request-preview-heading">Your example request</h3>
+    <dl>
+      <div><dt>Service</dt><dd id="preview-topic"></dd></div>
+      <div><dt>Type of help</dt><dd id="preview-intent"></dd></div>
+      <div class="request-preview-notes"><dt>What was noticed</dt><dd id="preview-notes"></dd></div>
+    </dl>
+    <p class="request-preview-disclaimer">Nothing was submitted, saved on a server, dispatched, or scheduled. Sample contact details remain only in the editable fields above.</p>
+    <button type="button" id="edit-preview" class="sample-fill-button">Edit the example</button>
+  </section>
+</div>

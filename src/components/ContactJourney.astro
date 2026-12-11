@@ -1,0 +1,40 @@
+---
+import RequestPreviewForm from './RequestPreviewForm.astro';
+---
+<section class="contact-opening" aria-labelledby="contact-title">
+  <div class="container contact-opening-grid">
+    <div>
+      <h1 id="contact-title">Start with what<br /><em>you've noticed.</em></h1>
+      <p>When a room feels wrong, you shouldn't have to know the equipment name. Describe the concern, choose a service, and see how a clear request would read.</p>
+      <a href="#request" class="button button-primary contact-opening-action">Try the example request</a>
+    </div>
+    <aside class="contact-opening-detail" aria-label="About this portfolio concept">
+      <p><strong>Atmos is a fictional contractor.</strong> This page demonstrates a request journey. It cannot contact a technician, confirm coverage, provide a quote, or schedule an appointment.</p>
+    </aside>
+  </div>
+</section>
+<section class="contact-section contact-section-v2" aria-label="Request preview and contact information">
+  <div class="container contact-grid">
+    <div class="contact-intro contact-intro-v2">
+      <div class="contact-info-block contact-explainer">
+        <h2>A useful request starts with the right details.</h2>
+        <p>Choose the topic closest to your concern. A real contractor would then confirm the service area, availability, and what an assessment could involve.</p>
+        <p>This demonstration stops before that contact step.</p>
+      </div>
+      <div class="contact-info-block" id="call">
+        <h3>Need to talk to someone?</h3>
+        <p>There is no verified phone number or operating team behind this example. For a real business, this space would contain its confirmed contact details.</p>
+      </div>
+      <div class="contact-info-block contact-safety">
+        <h3>For an urgent hazard</h3>
+        <p>If you suspect a gas leak, fire, or another immediate danger, leave the area and contact the appropriate local emergency service or utility provider. This example cannot respond to emergencies.</p>
+      </div>
+      <div class="contact-info-block">
+        <h3>Is your address served?</h3>
+        <p>Coverage and business hours are not available for this fictional company.</p>
+        <a href="/areas/" class="underlink">How service coverage is verified</a>
+      </div>
+    </div>
+    <RequestPreviewForm />
+  </div>
+</section>

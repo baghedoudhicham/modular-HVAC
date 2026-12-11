@@ -11,12 +11,38 @@ test('interactive house is labeled as illustrative',()=>{const html=houseFigure(
 test('selector exposes keyboard controls and cautions',async()=>{const html=await read('../src/components/ComfortSelector.astro');assert.match(html,/role="group"/);assert.match(html,/not an equipment diagnosis/i);assert.match(html,/data-comfort=/);});
 test('service detail is a reusable Astro module driven by service data',async()=>{const html=await read('../src/components/ServiceDetail.astro');assert.match(html,/service\.symptoms\.map/);assert.match(html,/service\.scope\.map/);assert.match(html,/service\.safeSteps\.map/);assert.match(html,/service\.heroLine/);assert.match(html,/What you might notice/);});
 test('service cards and navigation use Astro canonical paths',async()=>{const card=await read('../src/components/ui/ServiceCard.astro');assert.match(card,/\/services\//);assert.match(card,/service\.id/);assert.match(header('/'),/aria-current="page"/);});
-test('browser-only scripts never send data',async()=>{const script=await read('../src/scripts/interactions.js');assert.match(script,/Nothing was submitted, saved on a server/);assert.doesNotMatch(script,/fetch\(|sendBeacon\(|XMLHttpRequest\(|localStorage|sessionStorage/);});
+test('browser-only scripts never send demo details anywhere',async()=>{
+ for(const file of ['../src/scripts/interactions.js','../src/scripts/request-preview.js']){
+   const script=await read(file);
+   assert.doesNotMatch(script,/fetch\(|sendBeacon\(|XMLHttpRequest\(|localStorage|sessionStorage/);
+ }
+ const preview=await read('../src/scripts/request-preview.js');
+ assert.match(preview,/Nothing was submitted, saved on a server/);
+ assert.match(preview,/form\.addEventListener\('submit', event => event\.preventDefault\(\)\)/);
+ assert.match(preview,/\.textContent = noteField\.value\.trim\(\)/);
+});
 test('Astro static routes and shell exist',async()=>{for(const p of ['index.astro','about.astro','areas.astro','contact.astro','heating-cooling.astro','services/index.astro','services/[slug].astro']){assert.match(await read(`../src/pages/${p}`),/SiteLayout/);}const dynamic=await read('../src/pages/services/[slug].astro');assert.match(dynamic,/getStaticPaths/);assert.match(await read('../src/layouts/SiteLayout.astro'),/robots/);});
 test('no legacy html or service query links in site source',async()=>{for(const p of ['../src/lib/content.js','../src/lib/visuals.js','../src/lib/templates.js']){assert.doesNotMatch(await read(p),/href="\/[a-z-]+\.html/);assert.doesNotMatch(await read(p),/service\.html\?type=/);}});
 
 test('service guides retain contextual intake URLs',async()=>{const component=await read('../src/components/ServiceDetail.astro');assert.match(component,/contactHref/);assert.match(component,/service\.id/);assert.match(component,/intent: service\.id === 'replacement'/);for(const service of services)assert.match(contactHref({service:service.id}),new RegExp(`service=${service.id}`));});
-test('contact demo is explicit about privacy and does not pretend to dispatch',async()=>{const { contactPage, heatingCooling }=await import('../src/lib/templates.js');const form=contactPage();assert.match(form,/nothing is sent to a contractor/i);assert.match(form,/browser may retain autofill/i);assert.match(form,/request-type/);assert.match(form,/id="request"/);assert.match(heatingCooling(),/services\/heating/);assert.match(heatingCooling(),/services\/cooling/);});
+test('native Astro contact explains non-submission, sample data and emergency limits',async()=>{
+ const { heatingCooling }=await import('../src/lib/templates.js');
+ const page=await read('../src/pages/contact.astro');
+ const journey=await read('../src/components/ContactJourney.astro');
+ const form=await read('../src/components/RequestPreviewForm.astro');
+ assert.match(page,/<ContactJourney\s*\/>/);
+ assert.match(journey,/fictional contractor/i);
+ assert.match(journey,/urgent hazard/i);
+ assert.match(form,/nothing is sent to a contractor/i);
+ assert.match(form,/browser may retain autofill/i);
+ assert.match(form,/request-type/);
+ assert.match(form,/id="request"/);
+ assert.match(form,/requestIntents\.map/);
+ assert.match(form,/services\.map/);
+ assert.match(form,/id="fill-sample"[^>]*disabled/);
+ assert.match(heatingCooling(),/services\/heating/);
+ assert.match(heatingCooling(),/services\/cooling/);
+});
 test('data contract and URLs are stable for reuse without a CMS',()=>{for(const service of services){assert.match(service.id,/^[a-z]+(?:-[a-z]+)*$/);assert.ok(service.description.length>=35);for(const key of ['symptoms','scope','safeSteps'])assert.ok(service[key].length>=3);}assert.equal(contactHref(),'/contact/#request');assert.match(contactHref({service:'cooling',concern:'warm',intent:'repair'}),/^\/contact\/\?service=cooling&concern=warm&intent=repair#request$/);});
 
 
@@ -32,20 +58,25 @@ test('nested Astro pages import existing local files', async()=>{
 
 
 test('portfolio intake has no native data submission or enabled action without scripts', async()=>{
- const {contactPage,areasPage}=await import('../src/lib/templates.js');
- const contact=contactPage();
+ const {areasPage}=await import('../src/lib/templates.js');
+ const contact=await read('../src/components/RequestPreviewForm.astro');
  const area=areasPage();
  assert.match(contact,/<form id="contact-form"/);
  assert.match(contact,/id="preview-request"[^>]*disabled/);
  assert.doesNotMatch(contact, /type="submit"/);
- assert.doesNotMatch(contact, / name="(?:name|email|zip|service|requestType|message|understand)"/);
+ assert.doesNotMatch(contact, /\sname="(?:name|email|zip|service|requestType|message|understand)"/);
  assert.match(contact, /<noscript>/);
+ assert.match(contact, /id="request-preview"[^>]*hidden/);
+ assert.match(contact, /<fieldset/);
+ assert.match(contact, /aria-describedby=/);
  assert.match(area, /id="area-check" role="group"/);
  assert.match(area, /data-area-check disabled/);
  assert.doesNotMatch(area, /<form id="area-check"/);
  const interactions=await read('../src/scripts/interactions.js');
- assert.match(interactions, /previewButton\?\.addEventListener\('click'/);
- assert.match(interactions, /contactForm\.addEventListener\('submit', e => e\.preventDefault\(\)\)/);
+ const preview=await read('../src/scripts/request-preview.js');
+ assert.match(interactions,/initRequestPreview\(\{ routes \}\)/);
+ assert.match(preview, /previewButton\?\.addEventListener\('click'/);
+ assert.match(preview, /form\.addEventListener\('submit', event => event\.preventDefault\(\)\)/);
  assert.match(interactions, /areaButton\.disabled = false/);
 });
 
@@ -219,4 +250,40 @@ test('Seasonal layouts are authored Astro sections with responsive SVG art and a
   assert.match(visual,/Air paths: visual explanation/);
   assert.match(css,/@media\(max-width:390px\)/);
   assert.match(css,/\.seasonal-v3 \.(?:season-path|season-path-copy)/);
+});
+
+test('request intent options and validated route context are centrally managed',async()=>{
+ const {requestIntents,services,routes}=await import('../src/lib/content.js');
+ assert.deepEqual(requestIntents.map(x=>x.id),['repair','maintenance','estimate','unsure']);
+ for(const path of Object.values(routes)){
+   assert.ok(services.some(service=>service.id===path.service)||path.service==='unsure');
+   assert.ok(requestIntents.some(intent=>intent.id===path.intent));
+ }
+ const preview=await read('../src/scripts/request-preview.js');
+ assert.match(preview,/Object\.hasOwn\(routes, concern\)/);
+ assert.match(preview,/\.selectedOptions\[0\]\.text/);
+ assert.match(preview,/sampleButton\?\.addEventListener\('click'/);
+ assert.match(preview,/summary\.focus\(\)/);
+ assert.match(preview,/editButton\?\.addEventListener\('click'/);
+ assert.doesNotMatch(preview,/\.innerHTML\s*=/);
+});
+test('contact page is assembled from native Astro modules, not the legacy template',async()=>{
+ const page=await read('../src/pages/contact.astro');
+ const template=await read('../src/lib/templates.js');
+ const form=await read('../src/components/RequestPreviewForm.astro');
+ assert.match(page,/ContactJourney/);
+ assert.doesNotMatch(page,/set:html/);
+ assert.doesNotMatch(template,/function contactPage/);
+ assert.match(form,/id="customer-service"/);
+ assert.match(form,/id="request-type"/);
+ assert.match(form,/id="contact-status"/);
+ assert.match(form,/id="request-context"/);
+ assert.match(form,/id="request-preview"/);
+});
+
+test('fictional sample notes follow the service context instead of reusing cooling copy',async()=>{
+ const script=await read('../src/scripts/request-preview.js');
+ for(const id of ['heating','cooling','heat-pumps','air-quality','maintenance','replacement','unsure'])
+   assert.ok(script.includes(id+':') || script.includes("'"+id+"':"), id);
+ assert.match(script,/noteField\.value = exampleNotes\[topicField\.value\]/);
 });
