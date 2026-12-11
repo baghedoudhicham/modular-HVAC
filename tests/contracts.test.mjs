@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { services, routes, brand, contactHref } from '../src/lib/content.js';
+import { services, routes, brand, contactHref, comfortChoices } from '../src/lib/content.js';
 import { houseFigure, header } from '../src/lib/visuals.js';
 const read=path=>readFile(new URL(path, import.meta.url),'utf8');
 test('six unique services generate six static slugs',()=>{assert.equal(services.length,6);assert.equal(new Set(services.map(x=>x.id)).size,6);});
 test('real contractor facts are absent, not fabricated',()=>{assert.equal(brand.name,'Atmos');assert.equal(brand.demo,true);assert.equal(brand.phone,null);assert.equal(brand.contactEndpoint,null);assert.equal(brand.schedulingEndpoint,null);assert.deepEqual(brand.serviceAreas,[]);assert.deepEqual(brand.verifiedReviews,[]);});
 test('four authored comfort routes connect guide to intake',()=>{assert.equal(Object.keys(routes).length,4);for(const r of Object.values(routes)){assert.match(r.href,/^\/(?:services|heating-cooling)\//);assert.match(r.contactHref,/^\/contact\/\?service=/);assert.match(r.contactHref,/#request$/);}assert.match(routes.replace.contactHref,/intent=estimate/);assert.match(routes.uneven.contactHref,/concern=uneven/);});
 test('interactive house is labeled as illustrative',()=>{const html=houseFigure();assert.match(html,/NOT LIVE DATA/);assert.match(html,/aria-pressed="true"/);assert.match(html,/<svg/);});
-test('selector exposes keyboard controls and cautions',async()=>{const html=await read('../src/components/ComfortSelector.astro');assert.match(html,/role="group"/);assert.match(html,/starting points, not diagnoses/i);assert.match(html,/data-comfort=/);});
+test('selector exposes keyboard controls and cautions',async()=>{const html=await read('../src/components/ComfortSelector.astro');assert.match(html,/role="group"/);assert.match(html,/not an equipment diagnosis/i);assert.match(html,/data-comfort=/);});
 test('service detail is a reusable Astro module driven by service data',async()=>{const html=await read('../src/components/ServiceDetail.astro');assert.match(html,/service\.symptoms\.map/);assert.match(html,/service\.scope\.map/);assert.match(html,/service\.safeSteps\.map/);assert.match(html,/service\.heroLine/);assert.match(html,/What you might notice/);});
 test('service cards and navigation use Astro canonical paths',async()=>{const card=await read('../src/components/ui/ServiceCard.astro');assert.match(card,/\/services\//);assert.match(card,/service\.id/);assert.match(header('/'),/aria-current="page"/);});
 test('browser-only scripts never send data',async()=>{const script=await read('../src/scripts/interactions.js');assert.match(script,/Nothing was submitted, saved on a server/);assert.doesNotMatch(script,/fetch\(|sendBeacon\(|XMLHttpRequest\(|localStorage|sessionStorage/);});
@@ -165,4 +165,27 @@ test('Hosting deployment is guarded until all four hero artwork files are commit
   assert.match(script,/atmos-atmosphere\.webp/);
   assert.match(script,/atmos-garden\.webp/);
   assert.match(script,/Missing hero art:/);
+});
+
+test('Comfort selector binds four authored concerns to accessible choices, guidance and contextual requests',async()=>{
+  const source=await read('../src/components/ComfortSelector.astro');
+  const script=await read('../src/scripts/interactions.js');
+  assert.match(source,/class="comfort-choices"/);
+  assert.match(source,/data-comfort-state="warm"/);
+  assert.match(source,/role="group"/);
+  assert.match(source,/aria-pressed=/);
+  assert.match(source,/aria-live="polite"/);
+  assert.match(source,/outcome-link-label/);
+  assert.match(source,/outcome-request/);
+  assert.match(source,/not an equipment diagnosis/i);
+  assert.doesNotMatch(source,/arrowUp|icon\('arrow'/);
+  assert.match(script,/interfaceElement\.dataset\.comfortState = button\.dataset\.comfort/);
+  for(const choice of comfortChoices) assert.ok(routes[choice.key]?.contactHref?.includes('concern='));
+});
+test('Parallax is bounded, pointer-only and honors motion preference',async()=>{
+  const script=await read('../src/scripts/interactions.js');
+  assert.match(script,/!finePointer\.matches \|\| heroParallax/);
+  assert.match(script,/depth \* 5/);
+  assert.match(script,/centerOffset \* 6/);
+  assert.match(script,/motionPreference\.matches/);
 });

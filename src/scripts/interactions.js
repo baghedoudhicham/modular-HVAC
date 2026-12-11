@@ -58,7 +58,9 @@ document.querySelectorAll('[data-comfort]').forEach(button => button.addEventLis
     b.classList.toggle('selected', selected);
     b.setAttribute('aria-pressed', String(selected));
   });
-  panel.querySelector('.outcome-eyebrow').textContent = route.eyebrow;
+  // The illustration mirrors the selected concern; it is not a reading.
+  const interfaceElement = button.closest('.selector-interface');
+  if (interfaceElement) interfaceElement.dataset.comfortState = button.dataset.comfort;
   panel.querySelector('.outcome-title').textContent = route.title;
   panel.querySelector('.outcome-body').textContent = route.explanation;
   const info = panel.querySelector('.outcome-link');
@@ -173,7 +175,7 @@ if (heroParallax) {
   }
   function updateScene() {
     frame = 0;
-    if (motionPreference.matches || heroParallax.classList.contains('hero-asset-unavailable')) {
+    if (motionPreference.matches || !finePointer.matches || heroParallax.classList.contains('hero-asset-unavailable')) {
       resetLayers();
       return;
     }
@@ -183,8 +185,8 @@ if (heroParallax) {
     const pointerEnabled = finePointer.matches && within;
     for (const layer of layers) {
       const depth = Number(layer.dataset.parallaxDepth) || 0;
-      const x = (pointerEnabled ? pointerX : 0) * depth * 9;
-      const y = ((pointerEnabled ? pointerY * 8 : 0) + centerOffset * 10) * depth;
+      const x = (pointerEnabled ? pointerX : 0) * depth * 5;
+      const y = ((pointerEnabled ? pointerY * 4 : 0) + centerOffset * 6) * depth;
       layer.style.setProperty('--hero-depth-x', x.toFixed(2) + 'px');
       layer.style.setProperty('--hero-depth-y', y.toFixed(2) + 'px');
     }

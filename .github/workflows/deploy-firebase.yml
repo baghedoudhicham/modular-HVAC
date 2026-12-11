@@ -1,13 +1,31 @@
 name: Publish Atmos to Firebase Hosting
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Astro quality"]
+    types: [completed]
 permissions:
   contents: read
+concurrency:
+  group: atmos-firebase-live
+  cancel-in-progress: true
 jobs:
   deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Reject obsolete release commits
+        if: github.event_name == 'workflow_run'
+        run: |
+          git fetch origin main --depth=1
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

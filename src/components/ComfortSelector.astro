@@ -1,33 +1,59 @@
 ---
 import { routes, comfortChoices } from '../lib/content.js';
-import { icon } from '../lib/visuals.js';
-import SectionLabel from './ui/SectionLabel.astro';
+
+const glyphs: Record<string,string> = {
+  warm: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 4v8m0 24v8M4 24h8m24 0h8M10 10l6 6m16 16 6 6m0-28-6 6M16 32l-6 6"/></svg>',
+  cold: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5v38M7.55 14.5l32.9 19M7.55 33.5l32.9-19M19 10l5 5 5-5M19 38l5-5 5 5M9 22l7-2-2-7m25 13-7 2 2 7M14 35l2-7-7-2m30-13-2 7 7 2"/></svg>',
+  uneven: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="7" width="17" height="15" rx="4"/><rect x="26" y="7" width="17" height="15" rx="4"/><rect x="5" y="26" width="17" height="15" rx="4"/><rect x="26" y="26" width="17" height="15" rx="4"/><path d="M11 15h5m17 19h4M34 12v6M11 34h5"/></svg>',
+  replace: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="6" width="24" height="36" rx="5"/><circle cx="24" cy="22" r="8"/><path d="M24 14v16m-8-8h16M18 36h12"/></svg>',
+};
 ---
-<section id="comfort-selector" class="selector-section selector-editorial" aria-labelledby="comfort-heading">
+<section id="comfort-selector" class="selector-section selector-editorial comfort-v2" aria-labelledby="comfort-heading">
   <div class="container selector-grid">
     <div class="selector-lead">
-      <SectionLabel text="Choose by what you notice" />
-      <h2 id="comfort-heading">Where does<br />comfort <em>break down?</em></h2>
-      <p>Pick the closest description. You can read about the service or preview how a request would begin.</p>
-      <div class="selector-note"><Fragment set:html={icon('shield',19)} /><span>These are starting points, not diagnoses.</span></div>
+      <h2 id="comfort-heading">What's happening <em>at home?</em></h2>
+      <p>Not every uncomfortable room needs the same conversation. Choose what you've noticed to find a useful place to start.</p>
+      <p class="comfort-guidance">A guide to the next question, not an equipment diagnosis.</p>
     </div>
-    <div class="selector-interface">
-      <p class="choice-heading">Your home, in your words</p>
-      <div class="selector-options" role="group" aria-label="Home comfort concern">
+    <div class="selector-interface comfort-interface" data-comfort-state="warm">
+      <div class="comfort-choices" role="group" aria-label="Choose what feels different at home">
         {comfortChoices.map((choice, i) => (
-          <button type="button" class:list={['selector-option', { selected: i === 0 }]} data-comfort={choice.key} aria-pressed={i === 0 ? 'true':'false'}>
+          <button type="button"
+            class:list={['selector-option','comfort-choice', { selected: i === 0 }]}
+            data-comfort={choice.key}
+            aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="comfort-choice-glyph" aria-hidden="true"><Fragment set:html={glyphs[choice.key]} /></span>
             <span class="choice-text"><strong>{choice.label}</strong><small>{choice.helper}</small></span>
-            <span class="choice-icon" aria-hidden="true"><Fragment set:html={icon('arrow',19)} /></span>
           </button>
         ))}
       </div>
-      <div class="selector-outcome" aria-live="polite" aria-atomic="true">
-        <span class="mono outcome-eyebrow">{routes.warm.eyebrow}</span>
-        <h3 class="outcome-title">{routes.warm.title}</h3>
-        <p class="outcome-body">{routes.warm.explanation}</p>
-        <div class="outcome-actions">
-          <a class="button button-primary outcome-request" href={routes.warm.contactHref}>Preview a request <Fragment set:html={icon('arrowUp',16)} /></a>
-          <a class="underlink outcome-link" href={routes.warm.href}><span class="outcome-link-label">{routes.warm.link}</span><Fragment set:html={icon('arrow',17)} /></a>
+      <div class="comfort-result">
+        <div class="selector-outcome" aria-live="polite" aria-atomic="true">
+          <h3 class="outcome-title">{routes.warm.title}</h3>
+          <p class="outcome-body">{routes.warm.explanation}</p>
+          <div class="outcome-actions">
+            <a class="button button-primary outcome-link" href={routes.warm.href}>
+              <span class="outcome-link-label">{routes.warm.link}</span>
+            </a>
+            <a class="comfort-request-link outcome-request" href={routes.warm.contactHref}>Preview a request</a>
+          </div>
+        </div>
+        <div class="comfort-room-art" aria-hidden="true">
+          <svg viewBox="0 0 360 242" fill="none" preserveAspectRatio="xMidYMid meet">
+            <path class="comfort-home-roof" d="M23 103 176 24l160 79" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="comfort-home-shell" d="M52 91V218h255V91" stroke-linejoin="round"/>
+            <path class="comfort-home-wall" d="M180 90v128M52 155h255"/>
+            <rect class="comfort-room comfort-room-a" x="62" y="101" width="108" height="44" rx="5"/>
+            <rect class="comfort-room comfort-room-b" x="190" y="101" width="107" height="44" rx="5"/>
+            <rect class="comfort-room comfort-room-c" x="62" y="165" width="108" height="43" rx="5"/>
+            <rect class="comfort-room comfort-room-d" x="190" y="165" width="107" height="43" rx="5"/>
+            <path class="comfort-home-airpath" d="M180 92v48m0 15v53M146 155h69"/>
+            <circle class="comfort-spot comfort-spot-a" cx="117" cy="124" r="13"/>
+            <circle class="comfort-spot comfort-spot-b" cx="244" cy="124" r="13"/>
+            <circle class="comfort-spot comfort-spot-c" cx="117" cy="187" r="13"/>
+            <circle class="comfort-spot comfort-spot-d" cx="244" cy="187" r="13"/>
+            <path class="comfort-home-ground" d="M25 223h313" stroke-linecap="round"/>
+          </svg>
         </div>
       </div>
     </div>
