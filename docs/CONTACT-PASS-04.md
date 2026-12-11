@@ -22,3 +22,7 @@ The sample service/estimate request now completes its intended **local preview**
 4. Verify a real HVAC provider's contact, coverage, technical language and privacy workflow before ever enabling a live form.
 
 The fictional company story remains unapproved; no family biography, founder date, customer reviews, or fabricated credentials were added. The light-CMS architecture stays data-first until editorial requirements justify an adapter.
+
+### Browser QA and correction
+
+The CI-generated static output was inspected in isolated Chromium at 1440, 834, 390 and 320 CSS px with the production CSS and bundled JavaScript. All four widths passed no-horizontal-overflow, focus-first-invalid, sample-fill, acknowledgment, preview/edit, and no non-GET network requests. Query-prefilled comfort routes passed for warm, cold, uneven and replacement. External Fontshare font loading was unavailable in the isolation harness; browser checks used system fallbacks. A content mismatch found during the QA (cooling observation shown for heating sample) was corrected by a service-specific fictional note map, and its contract test added. Native localhost navigation was blocked by the environment; the exact generated HTML/CSS/JS was loaded into an isolated document for functional checks. Final real-hosted-font and assistive-technology acceptance remains separate.

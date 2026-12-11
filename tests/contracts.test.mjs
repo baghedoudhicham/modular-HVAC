@@ -280,3 +280,10 @@ test('contact page is assembled from native Astro modules, not the legacy templa
  assert.match(form,/id="request-context"/);
  assert.match(form,/id="request-preview"/);
 });
+
+test('fictional sample notes follow the service context instead of reusing cooling copy',async()=>{
+ const script=await read('../src/scripts/request-preview.js');
+ for(const id of ['heating','cooling','heat-pumps','air-quality','maintenance','replacement','unsure'])
+   assert.match(script,new RegExp(id.replace('-','\\-')+':'));
+ assert.match(script,/noteField\.value = exampleNotes\[topicField\.value\]/);
+});

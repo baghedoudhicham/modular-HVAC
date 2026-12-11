@@ -67,8 +67,17 @@ export function initRequestPreview({ routes }) {
     if (!topicField.value) topicField.value = 'cooling';
     if (!typeField.value) typeField.value = topicField.value === 'replacement' ? 'estimate' :
       topicField.value === 'maintenance' ? 'maintenance' : 'repair';
-    if (!noteField.value.trim()) noteField.value =
-      'The upstairs room stays warm even while the thermostat is set to cool.';
+    // Sample observations match the selected guide; they are illustrative, not diagnoses.
+    const exampleNotes = {
+      cooling: 'The upstairs room stays warm even while the thermostat is set to cool.',
+      heating: 'The living room stays cold even when the heating is switched on.',
+      'heat-pumps': 'We are comparing heat-pump options and want to understand what a home assessment involves.',
+      'air-quality': 'We have noticed dust in several rooms and have questions about filtration.',
+      maintenance: 'We are planning a routine system check and want to understand what is included.',
+      replacement: 'We are considering a replacement and want to ask about sizing and installation.',
+      unsure: 'The upstairs rooms feel different from the rest of the home at different times.',
+    };
+    noteField.value = exampleNotes[topicField.value] || exampleNotes.unsure;
     for (const field of fields) setFieldError(field, '');
     clearPreview();
     acknowledgment.focus();
