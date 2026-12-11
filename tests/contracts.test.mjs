@@ -287,3 +287,23 @@ test('fictional sample notes follow the service context instead of reusing cooli
    assert.ok(script.includes(id+':') || script.includes("'"+id+"':"), id);
  assert.match(script,/noteField\.value = exampleNotes\[topicField\.value\]/);
 });
+
+test('About page is authored Astro content with a verified-story gate',async()=>{
+ const page=await read('../src/pages/about.astro');
+ const body=await read('../src/components/AboutExperience.astro');
+ const art=await read('../src/components/AboutHouseStudy.astro');
+ const templates=await read('../src/lib/templates.js');
+ assert.match(page,/<AboutExperience\s*\/>/);
+ assert.doesNotMatch(page,/set:html/);
+ assert.doesNotMatch(templates,/function aboutPage/);
+ assert.match(body,/story\?\.approved === true/);
+ assert.match(body,/typeof story\.origin === 'string'/);
+ assert.match(body,/hasApprovedStory &&/);
+ assert.match(body,/\/services\//);
+ assert.match(body,/\/contact\/#request/);
+ assert.doesNotMatch(body,/01 \/|02 \/|03 \/|proof-placeholder|OUR APPROACH|GOOD SERVICE IS CLEAR SERVICE/);
+ assert.match(art,/role="img"/);
+ assert.match(art,/not a technical schematic/i);
+ assert.equal(brand.companyStory.approved,false);
+ assert.equal(brand.companyStory.origin,null);
+});

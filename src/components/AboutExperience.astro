@@ -1,0 +1,69 @@
+---
+import { brand } from '../lib/content.js';
+import AboutHouseStudy from './AboutHouseStudy.astro';
+
+const story = brand.companyStory as { approved: boolean; origin: string | null; familyInvolvement: string | null };
+const hasApprovedStory = story?.approved === true
+  && typeof story.origin === 'string'
+  && story.origin.trim().length > 0;
+---
+<section class="about-authored-hero" aria-labelledby="about-heading">
+  <div class="container about-authored-grid">
+    <div class="about-authored-intro">
+      <h1 id="about-heading">Home comfort<br />starts with<br /><em>being heard.</em></h1>
+      <p>A room that never cools. A sound you haven't heard before. You know when something feels different, even if you don't know why.</p>
+      <a class="button about-authored-action" href="/services/">Explore services</a>
+    </div>
+    <div class="about-authored-illustration">
+      <AboutHouseStudy />
+    </div>
+  </div>
+</section>
+
+<section class="about-approach-v2" aria-labelledby="about-approach-heading">
+  <div class="container">
+    <div class="about-approach-lead">
+      <h2 id="about-approach-heading">Start with the room.<br /><em>Not a part number.</em></h2>
+      <p>Useful HVAC guidance begins with what you notice, then makes room for a proper assessment—not a diagnosis made from a website.</p>
+    </div>
+    <div class="about-questions">
+      <article>
+        <h3>What feels different?</h3>
+        <p>Where does it happen? When did it begin? Which rooms feel fine? Those observations give a conversation somewhere useful to start.</p>
+      </article>
+      <article>
+        <h3>What needs a closer look?</h3>
+        <p>Airflow, controls, equipment and the home itself can all play a part. A qualified professional must evaluate the actual conditions.</p>
+      </article>
+      <article>
+        <h3>What happens before the work?</h3>
+        <p>Understand the findings, the options and any proposed costs before deciding what to do next.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{hasApprovedStory && (
+  <section class="about-real-story" aria-labelledby="about-story-heading">
+    <div class="container about-real-story-grid">
+      <h2 id="about-story-heading">The people behind the work.</h2>
+      <div>
+        <p>{story.origin}</p>
+        {story.familyInvolvement && <p>{story.familyInvolvement}</p>}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="about-authored-next" aria-labelledby="about-next-heading">
+  <div class="container about-authored-next-grid">
+    <div>
+      <h2 id="about-next-heading">Know what to ask.<br /><em>Then take the next step.</em></h2>
+      <p>Find the right service guide or try a request with fictional details. The preview stays in your browser.</p>
+    </div>
+    <div class="about-next-actions">
+      <a class="button button-citron" href="/services/">View service guides</a>
+      <a class="about-text-link" href="/contact/#request">Try the request preview</a>
+    </div>
+  </div>
+</section>
