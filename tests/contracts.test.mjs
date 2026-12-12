@@ -196,7 +196,7 @@ test('Hosting deployment is guarded until all four hero artwork files are commit
 test('Comfort selector binds four authored concerns to accessible choices, guidance and contextual requests',async()=>{
   const source=await read('../src/components/ComfortSelector.astro');
   const script=await read('../src/scripts/interactions.js');
-  assert.match(source,/class="comfort-choices"/);
+  assert.match(source,/class="comfort-choices atlas-choices"/);
   assert.match(source,/data-comfort-state="warm"/);
   assert.match(source,/role="group"/);
   assert.match(source,/aria-pressed=/);
@@ -330,4 +330,22 @@ test('continuity: six distinct homepage stages and no redundant labels',async()=
   assert.match(css,/prefers-reduced-motion:reduce/);
   const layout=await read('../src/layouts/SiteLayout.astro');
   assert.match(layout,/continuity\.css/);
+});
+
+test('Atmos close-up comfort atlas is a single authored interaction',async()=>{
+ const component=await read('../src/components/ComfortSelector.astro');
+ const css=await read('../src/styles/comfort-atlas.css');
+ const layout=await read('../src/layouts/SiteLayout.astro');
+ assert.match(component,/id="comfort-selector"/);
+ assert.match(component,/class="comfort-choices atlas-choices"/);
+ assert.match(component,/selector-interface atlas-workbench/);
+ assert.match(component,/data-comfort-state="warm"/);
+ assert.match(component,/aria-pressed=/);
+ assert.match(component,/outcome-link-label/);
+ assert.match(component,/outcome-request/);
+ assert.match(component,/\/hero\/atmos-house.webp/);
+ assert.doesNotMatch(component,/comfort-choice-glyph|comfort-room-art|comfort-home-roof|<Fragment set:html/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(css,/@media\(max-width:410px\)/);
+ assert.match(layout,/comfort-atlas\.css/);
 });
