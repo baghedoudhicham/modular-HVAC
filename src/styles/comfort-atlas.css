@@ -224,3 +224,27 @@
 @media(prefers-reduced-motion:reduce) {
   .atlas-choice,.atlas-choice-marker,.atlas-image img,.atlas-image-halo {transition:none!important;}
 }
+
+/* The original selector panel imposed a pale rounded background. Remove it:
+   the composition is an editorial index beside one intentional visual stage. */
+.atlas-workbench {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding:0 !important;
+}
+/* Consistent close-up studies of the same home, rather than re-showing
+   the entire hero illustration. The route state changes emphasis, not data. */
+@media (min-width:761px) {
+  .atlas-workbench[data-comfort-state="warm"] .atlas-image img {transform:translate(7%,10%) scale(1.85);}
+  .atlas-workbench[data-comfort-state="cold"] .atlas-image img {transform:translate(-3%,9%) scale(1.83);}
+  .atlas-workbench[data-comfort-state="uneven"] .atlas-image img {transform:translate(4%,9%) scale(1.81);}
+  .atlas-workbench[data-comfort-state="replace"] .atlas-image img {transform:translate(0,6%) scale(1.72);}
+}
+@media (max-width:760px) {
+  .atlas-workbench[data-comfort-state="warm"] .atlas-image img {transform:translate(4%,9%) scale(1.45);}
+  .atlas-workbench[data-comfort-state="cold"] .atlas-image img {transform:translate(0,8%) scale(1.43);}
+  .atlas-workbench[data-comfort-state="uneven"] .atlas-image img {transform:translate(3%,8%) scale(1.42);}
+  .atlas-workbench[data-comfort-state="replace"] .atlas-image img {transform:translate(0,6%) scale(1.36);}
+}
