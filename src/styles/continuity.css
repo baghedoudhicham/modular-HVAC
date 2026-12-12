@@ -97,3 +97,39 @@
 @media (prefers-reduced-motion:reduce) {
   .service-editorial .service-tile, .seasonal-flow .season-path { transition: none; transform: none !important; }
 }
+
+/* A two-column editorial lead fills the desktop canvas without separate artworks.
+   Below 960px, preserve natural reading order and a single aligned column. */
+@media (min-width: 960px) {
+  .about-authored-intro,
+  .areas-editorial-copy {
+    display: grid;
+    max-width: none;
+    width: 100%;
+    grid-template-columns: minmax(0, 1.25fr) minmax(270px, .65fr);
+    column-gap: clamp(45px, 7vw, 116px);
+    align-items: end;
+  }
+  .about-authored-intro h1,
+  .areas-editorial-copy h1 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    max-width: 13ch;
+  }
+  .about-authored-intro > p,
+  .areas-editorial-copy > p {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 37ch;
+    margin-bottom: 0;
+  }
+  .about-authored-action,
+  .areas-primary-action {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 28px;
+  }
+}
