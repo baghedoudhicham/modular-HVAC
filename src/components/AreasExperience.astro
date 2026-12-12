@@ -1,6 +1,5 @@
 ---
 import { brand } from '../lib/content.js';
-import NeighborhoodStudy from './NeighborhoodStudy.astro';
 
 // Coverage is never inferred from a ZIP code or rendered before explicit approval.
 const showCoverage = brand.demo === false
@@ -14,9 +13,6 @@ const showCoverage = brand.demo === false
       <h1 id="areas-heading">A visit starts<br />with <em>where.</em></h1>
       <p>Before booking an HVAC visit, confirm that your address is covered and that a technician is available. This Atmos example has no real service territory.</p>
       <a class="button areas-primary-action" href="/services/">Explore services</a>
-    </div>
-    <div class="areas-illustration">
-      <NeighborhoodStudy />
     </div>
   </div>
 </section>
