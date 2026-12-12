@@ -1,11 +1,10 @@
 ---
-import { icon } from '../lib/visuals.js';
 interface Props { dark?: boolean }
 const { dark = false } = Astro.props;
 ---
 <section class:list={['end-cta', 'end-cta-editorial', {'end-cta-dark':dark}]} aria-labelledby="end-cta-heading">
   <div class="container end-cta-inner">
-    <div><h2 id="end-cta-heading">Know what to ask<br />before you book.</h2><p>Choose a service and preview the details a contractor might ask for. The form is a local demo; nothing is sent.</p></div>
-    <div class="cta-actions"><a class="button button-citron" href="/contact/#request">Try the request preview <Fragment set:html={icon('arrowUp',18)} /></a><a href="/services/" class="underlink">Compare services <Fragment set:html={icon('arrow',17)} /></a></div>
+    <div><h2 id="end-cta-heading">Put the details<br />in one place.</h2><p>Preview an HVAC request without sending or scheduling anything.</p></div>
+    <div class="cta-actions"><a class="button button-citron" href="/contact/#request">Preview a request</a></div>
   </div>
 </section>

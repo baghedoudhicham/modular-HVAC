@@ -1,6 +1,5 @@
 ---
 import { brand } from '../lib/content.js';
-import AboutHouseStudy from './AboutHouseStudy.astro';
 
 const story = brand.companyStory as { approved: boolean; origin: string | null; familyInvolvement: string | null };
 const hasApprovedStory = story?.approved === true
@@ -13,9 +12,6 @@ const hasApprovedStory = story?.approved === true
       <h1 id="about-heading">Home comfort<br />starts with<br /><em>being heard.</em></h1>
       <p>A room that never cools. A sound you haven't heard before. You know when something feels different, even if you don't know why.</p>
       <a class="button about-authored-action" href="/services/">Explore services</a>
-    </div>
-    <div class="about-authored-illustration">
-      <AboutHouseStudy />
     </div>
   </div>
 </section>

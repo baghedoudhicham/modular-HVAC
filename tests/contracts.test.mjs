@@ -229,22 +229,17 @@ test('Seasonal paths remain two real service guides with no fabricated promises'
   assert.equal(brand.companyStory.origin,null);
   assert.deepEqual(brand.companyStory.people,[]);
 });
-test('Seasonal layouts are authored Astro sections with responsive SVG art and a single guide link',async()=>{
+test('Seasonal paths are compact authored links without competing illustrations',async()=>{
   const section=await read('../src/components/SeasonalGuide.astro');
   const card=await read('../src/components/SeasonPathCard.astro');
-  const visual=await read('../src/components/SeasonRoomIllustration.astro');
-  const css=await read('../src/styles/global.css');
-  assert.match(section,/<section class="seasonal-section seasonal-editorial seasonal-v3"/);
+  const css=await read('../src/styles/continuity.css');
   assert.match(section,/seasonalPaths\.map/);
+  assert.match(section,/seasonal-flow/);
   assert.match(card,/<a class:list=/);
   assert.match(card,/href=\{path\.href\}/);
-  assert.match(card,/<SeasonRoomIllustration/);
-  assert.match(card,/observations\.map/);
-  assert.doesNotMatch(card,/arrowUp|icon\('arrow'\)|radial-chart|savings/);
-  assert.match(visual,/aria-hidden="true"/);
-  assert.match(visual,/Air paths: visual explanation/);
-  assert.match(css,/@media\(max-width:390px\)/);
-  assert.match(css,/\.seasonal-v3 \.(?:season-path|season-path-copy)/);
+  assert.doesNotMatch(card,/SeasonRoomIllustration|tile-arrow|arrowUp/);
+  assert.match(css,/\.seasonal-flow \.season-path/);
+  assert.match(css,/@media \(max-width:390px\)/);
 });
 
 test('request intent options and validated route context are centrally managed',async()=>{
@@ -286,7 +281,6 @@ test('fictional sample notes follow the service context instead of reusing cooli
 test('About page is authored Astro content with a verified-story gate',async()=>{
  const page=await read('../src/pages/about.astro');
  const body=await read('../src/components/AboutExperience.astro');
- const art=await read('../src/components/AboutHouseStudy.astro');
  const templates=await read('../src/lib/templates.js');
  assert.match(page,/<AboutExperience\s*\/>/);
  assert.doesNotMatch(page,/set:html/);
@@ -297,8 +291,7 @@ test('About page is authored Astro content with a verified-story gate',async()=>
  assert.match(body,/\/services\//);
  assert.match(body,/\/contact\/#request/);
  assert.doesNotMatch(body,/01 \/|02 \/|03 \/|proof-placeholder|OUR APPROACH|GOOD SERVICE IS CLEAR SERVICE/);
- assert.match(art,/role="img"/);
- assert.match(art,/not a technical schematic/i);
+ assert.doesNotMatch(body,/AboutHouseStudy|about-authored-illustration/);
  assert.equal(brand.companyStory.approved,false);
  assert.equal(brand.companyStory.origin,null);
 });
@@ -306,7 +299,6 @@ test('About page is authored Astro content with a verified-story gate',async()=>
 test('Service Areas uses authored Astro modules without false ZIP coverage',async()=>{
  const page=await read('../src/pages/areas.astro');
  const body=await read('../src/components/AreasExperience.astro');
- const illustration=await read('../src/components/NeighborhoodStudy.astro');
  const legacy=await read('../src/lib/templates.js');
  const interactions=await read('../src/scripts/interactions.js');
  assert.match(page,/<AreasExperience\s*\/>/);
@@ -319,7 +311,23 @@ test('Service Areas uses authored Astro modules without false ZIP coverage',asyn
  assert.match(body,/\/contact\/#request/);
  assert.doesNotMatch(body,/zip-code|area-check|topo-pin|01\s*\/|fake map|coverage calculator/i);
  assert.doesNotMatch(interactions,/zipForm|areaButton|area-result/);
- assert.match(illustration,/not a geographic map or a claim of service coverage/);
+ assert.doesNotMatch(body,/NeighborhoodStudy|areas-illustration/);
  assert.equal(brand.coverageApproved,false);
  assert.deepEqual(brand.serviceAreas,[]);
+});
+
+test('continuity: six distinct homepage stages and no redundant labels',async()=>{
+  const index=await read('../src/pages/index.astro');
+  const sequence=['<Hero />','<ComfortSelector />','<SeasonalGuide />','<ServiceOverview />','<VisitProcess />','<FinalCTA dark />'];
+  let previous=-1;
+  for(const tag of sequence){const pos=index.indexOf(tag);assert.ok(pos>previous,tag);previous=pos;}
+  assert.doesNotMatch(index,/<ComfortStatement\s*\/>|<AreasTeaser\s*\/>/);
+  const card=await read('../src/components/ui/ServiceCard.astro');
+  const final=await read('../src/components/FinalCTA.astro');
+  assert.doesNotMatch(card,/tile-arrow|arrowUp/);
+  assert.doesNotMatch(final,/arrowUp|icon\('arrow'/);
+  const css=await read('../src/styles/continuity.css');
+  assert.match(css,/prefers-reduced-motion:reduce/);
+  const layout=await read('../src/layouts/SiteLayout.astro');
+  assert.match(layout,/continuity\.css/);
 });

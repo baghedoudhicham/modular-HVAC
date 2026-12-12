@@ -1,0 +1,135 @@
+/* Atmos / continuity pass 07.
+   The original house is the signature asset. Later sections use typography,
+   purposeful color and useful choices; no new decorative image systems. */
+:root {
+  --flow-paper: #f7f6f0;
+  --flow-ink: #30243b;
+  --flow-line: #d8dfd9;
+  --flow-space: clamp(68px, 7.2vw, 112px);
+}
+.hero-cinematic { border-bottom: 1px solid var(--flow-line); }
+.comfort-v2 {
+  background: var(--flow-paper);
+  padding-top: var(--flow-space);
+  padding-bottom: var(--flow-space);
+}
+.comfort-v2 .selector-lead .comfort-guidance { margin-top: 22px; }
+.seasonal-v3.seasonal-flow {
+  background: var(--flow-paper);
+  padding: var(--flow-space) 0;
+  border-top: 1px solid var(--flow-line);
+}
+.seasonal-flow .seasonal-v3-heading { margin-bottom: 32px; }
+.seasonal-flow .seasonal-v3-grid { gap: clamp(12px,1.7vw,22px); }
+.seasonal-flow .season-path {
+  min-height: clamp(330px, 27vw, 410px);
+  display: flex;
+  flex-direction: column;
+  grid-template-rows: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.seasonal-flow .season-path-copy {
+  flex: 1;
+  padding: clamp(26px,3.1vw,46px);
+}
+.seasonal-flow .season-path-copy h3 {
+  font-size: clamp(2.5rem,4.3vw,4.8rem);
+  line-height: .99;
+  margin: 0 0 18px;
+}
+.seasonal-flow .season-path-copy p {
+  max-width: 39ch;
+  margin-bottom: 30px;
+}
+.seasonal-flow .season-path-action {
+  padding: 11px 17px;
+  font-size: .88rem;
+  min-height: 44px;
+}
+.seasonal-flow .seasonal-v3-note { margin-top: 15px; }
+.service-section.service-editorial {
+  background: var(--flow-paper);
+  padding-top: var(--flow-space);
+  border-top: 1px solid var(--flow-line);
+}
+.service-editorial .section-heading { margin-bottom: clamp(28px,4vw,50px); }
+.service-editorial .heading-aside a,
+.service-editorial .service-tile-top { display:none; }
+.service-editorial .service-tile {
+  min-width: 0;
+  box-shadow: none;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.service-editorial .service-tile:hover { transform: translateY(-2px); }
+.process-section.process-editorial { background: var(--flow-ink); }
+.process-editorial .process-left { max-width: 570px; }
+.end-cta.end-cta-editorial.end-cta-dark {
+  background: var(--flow-ink);
+  border-top: 1px solid rgba(255,255,255,.17);
+}
+.end-cta-editorial .cta-actions .button { box-shadow:none; }
+/* The About/Areas pages now defer to the hero illustration for brand recognition
+   instead of introducing additional unrelated house illustrations. */
+.about-authored-grid,
+.areas-editorial-grid {
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+}
+.about-authored-intro,
+.areas-editorial-copy { max-width: 760px; }
+.about-authored-hero,
+.areas-editorial-hero { padding-block: clamp(88px,9vw,143px); }
+.about-approach-v2,
+.areas-next-steps { padding-block: var(--flow-space); }
+.about-authored-next,
+.areas-editorial-close { padding-block: var(--flow-space); }
+@media (max-width:760px) {
+  .seasonal-flow .season-path { min-height: 320px; }
+  .seasonal-flow .season-path-copy { padding: clamp(24px,6vw,35px); }
+  .seasonal-flow .season-path-copy h3 { font-size: clamp(2.65rem,8vw,4rem); }
+  .about-authored-hero,.areas-editorial-hero { padding-block: 76px; }
+}
+@media (max-width:390px) {
+  .seasonal-flow .season-path { min-height: 300px; }
+  .seasonal-flow .season-path-copy h3 { font-size: clamp(2.3rem,10vw,3.2rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .service-editorial .service-tile, .seasonal-flow .season-path { transition: none; transform: none !important; }
+}
+
+/* A two-column editorial lead fills the desktop canvas without separate artworks.
+   Below 960px, preserve natural reading order and a single aligned column. */
+@media (min-width: 960px) {
+  .about-authored-intro,
+  .areas-editorial-copy {
+    display: grid;
+    max-width: none;
+    width: 100%;
+    grid-template-columns: minmax(0, 1.25fr) minmax(270px, .65fr);
+    column-gap: clamp(45px, 7vw, 116px);
+    align-items: end;
+  }
+  .about-authored-intro h1,
+  .areas-editorial-copy h1 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    max-width: 13ch;
+  }
+  .about-authored-intro > p,
+  .areas-editorial-copy > p {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 37ch;
+    margin-bottom: 0;
+  }
+  .about-authored-action,
+  .areas-primary-action {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 28px;
+  }
+}

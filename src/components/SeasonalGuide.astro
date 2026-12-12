@@ -2,15 +2,15 @@
 import { seasonalPaths } from '../lib/content.js';
 import SeasonPathCard from './SeasonPathCard.astro';
 ---
-<section class="seasonal-section seasonal-editorial seasonal-v3" aria-labelledby="seasons-heading">
+<section class="seasonal-section seasonal-editorial seasonal-v3 seasonal-flow" aria-labelledby="seasons-heading">
   <div class="container">
     <div class="seasonal-v3-heading">
-      <h2 id="seasons-heading">When the season changes,<br /><em>so does the question.</em></h2>
-      <p>Heating and cooling can feel similar when a room isn’t comfortable. Start with the symptom, not a guess at the cause.</p>
+      <h2 id="seasons-heading">Heating or cooling?<br /><em>Start here.</em></h2>
+      <p>Choose what you've noticed, then read what a professional assessment might involve.</p>
     </div>
     <div class="seasonal-v3-grid">
       {seasonalPaths.map(path => <SeasonPathCard path={path} />)}
     </div>
-    <p class="seasonal-v3-note">Illustrated room studies only. Symptoms are not a diagnosis; equipment, safety and repairs need a qualified professional.</p>
+    <p class="seasonal-v3-note">Service guides are starting points, not diagnoses.</p>
   </div>
 </section>
