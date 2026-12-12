@@ -196,7 +196,7 @@ test('Hosting deployment is guarded until all four hero artwork files are commit
 test('Comfort selector binds four authored concerns to accessible choices, guidance and contextual requests',async()=>{
   const source=await read('../src/components/ComfortSelector.astro');
   const script=await read('../src/scripts/interactions.js');
-  assert.match(source,/class="comfort-choices"/);
+  assert.match(source,/class="comfort-choices atlas-choices"/);
   assert.match(source,/data-comfort-state="warm"/);
   assert.match(source,/role="group"/);
   assert.match(source,/aria-pressed=/);
