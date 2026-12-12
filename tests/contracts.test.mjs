@@ -331,3 +331,21 @@ test('continuity: six distinct homepage stages and no redundant labels',async()=
   const layout=await read('../src/layouts/SiteLayout.astro');
   assert.match(layout,/continuity\.css/);
 });
+
+test('Atmos close-up comfort atlas is a single authored interaction',async()=>{
+ const component=await read('../src/components/ComfortSelector.astro');
+ const css=await read('../src/styles/comfort-atlas.css');
+ const layout=await read('../src/layouts/SiteLayout.astro');
+ assert.match(component,/id="comfort-selector"/);
+ assert.match(component,/class="comfort-choices atlas-choices"/);
+ assert.match(component,/selector-interface atlas-workbench/);
+ assert.match(component,/data-comfort-state="warm"/);
+ assert.match(component,/aria-pressed=/);
+ assert.match(component,/outcome-link-label/);
+ assert.match(component,/outcome-request/);
+ assert.match(component,/\/hero\/atmos-house.webp/);
+ assert.doesNotMatch(component,/comfort-choice-glyph|comfort-room-art|comfort-home-roof|<Fragment set:html/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(css,/@media\(max-width:410px\)/);
+ assert.match(layout,/comfort-atlas\.css/);
+});
