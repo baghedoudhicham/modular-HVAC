@@ -1,3 +1,5 @@
+import { areas, timings } from '../lib/comfort-plan.js';
+
 /** In-browser service-request example: no network, persistence or dispatch. */
 export function initRequestPreview({ routes }) {
   const form = document.getElementById('contact-form');
@@ -30,6 +32,13 @@ export function initRequestPreview({ routes }) {
   if (requestedType && [...typeField.options].some(option => option.value === requestedType)) typeField.value = requestedType;
   else if (requestedTopic === 'replacement') typeField.value = 'estimate';
   else if (requestedTopic === 'maintenance') typeField.value = 'maintenance';
+
+  // Only known enumerated values from the guided experience may become prefill.
+  const requestedArea = params.get('area');
+  const requestedTiming = params.get('timing');
+  if (route && requestedArea && requestedTiming && Object.hasOwn(areas, requestedArea) && Object.hasOwn(timings, requestedTiming)) {
+    noteField.value = [route.title, 'Area: ' + areas[requestedArea] + '.', 'Timing: ' + timings[requestedTiming] + '.'].join(' ');
+  }
 
   if (topicField.value || route) {
     const context = document.getElementById('request-context');
@@ -77,7 +86,7 @@ export function initRequestPreview({ routes }) {
       replacement: 'We are considering a replacement and want to ask about sizing and installation.',
       unsure: 'The upstairs rooms feel different from the rest of the home at different times.',
     };
-    noteField.value = exampleNotes[topicField.value] || exampleNotes.unsure;
+    if (!noteField.value.trim()) noteField.value = exampleNotes[topicField.value] || exampleNotes.unsure;
     for (const field of fields) setFieldError(field, '');
     clearPreview();
     acknowledgment.focus();
