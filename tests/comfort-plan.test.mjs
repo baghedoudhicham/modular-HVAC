@@ -8,6 +8,7 @@ test('cooling plan preserves bounded concern and local preview destination', () 
   assert.match(plan.summary,/One room · Keeps happening/);
   assert.match(plan.href,/service=cooling/);
   assert.match(plan.href,/intent=repair/);
+  assert.match(plan.href,/area=room&timing=recurring/);
 });
 test('replacement plan is assessment-first, not equipment selection', () => {
   const plan=buildComfortPlan({ concern:'replace', area:'whole', timing:'planning' });
