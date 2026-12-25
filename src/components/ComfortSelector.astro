@@ -1,13 +1,16 @@
 ---
 import { routes, comfortChoices } from '../lib/content.js';
+import { areas, timings, buildComfortPlan } from '../lib/comfort-plan.js';
+const initialPlan = buildComfortPlan();
 ---
 <section id="comfort-selector" class="comfort-atlas" aria-labelledby="comfort-heading">
   <div class="container">
     <div class="atlas-intro">
       <h2 id="comfort-heading">What's different <em>at home?</em></h2>
-      <p>Choose what you've noticed.</p>
+      <p>Tell us what feels different. Build a useful next step without knowing the equipment name.</p>
     </div>
     <div class="selector-interface atlas-workbench" data-comfort-state="warm">
+      <div class="atlas-inputs">
       <div class="comfort-choices atlas-choices" role="group" aria-label="What feels different at home">
         {comfortChoices.map((choice, i) => (
           <button type="button"
@@ -22,6 +25,20 @@ import { routes, comfortChoices } from '../lib/content.js';
           </button>
         ))}
       </div>
+      <fieldset class="atlas-context" data-plan-controls disabled>
+        <legend>Tell us a little more</legend>
+        <div class="atlas-context-grid">
+          <label>Where?
+            <select data-plan-area>{Object.entries(areas).map(([key,label]) => <option value={key}>{label}</option>)}</select>
+          </label>
+          <label>When?
+            <select data-plan-timing>{Object.entries(timings).map(([key,label]) => <option value={key}>{label}</option>)}</select>
+          </label>
+        </div>
+        <label class="atlas-hazard"><input type="checkbox" data-plan-hazard /> Suspected gas leak, fire or immediate danger</label>
+      </fieldset>
+      <noscript><p class="atlas-footnote">Interactive planning requires JavaScript. The service guides remain available.</p></noscript>
+      </div>
 
       <div class="atlas-stage">
         <div class="atlas-image" aria-hidden="true">
@@ -34,7 +51,13 @@ import { routes, comfortChoices } from '../lib/content.js';
         <div class="selector-outcome atlas-outcome" aria-live="polite" aria-atomic="true">
           <h3 class="outcome-title">{routes.warm.title}</h3>
           <p class="outcome-body">{routes.warm.explanation}</p>
-          <div class="atlas-actions">
+          <div class="atlas-plan" aria-live="polite" aria-atomic="true" data-plan-status="request_preview">
+            <h4 data-plan-heading>Your next step</h4>
+            <p class="atlas-plan-summary" data-plan-summary>{initialPlan.summary}</p>
+            <p data-plan-next>{initialPlan.next}</p>
+            <small data-plan-note>{initialPlan.note}</small>
+          </div>
+          <div class="atlas-actions" data-plan-actions>
             <a class="outcome-link atlas-primary-link" href={routes.warm.href}>
               <span class="outcome-link-label">{routes.warm.link}</span>
             </a>
@@ -46,3 +69,64 @@ import { routes, comfortChoices } from '../lib/content.js';
     <p class="atlas-footnote">A place to begin, not an equipment diagnosis.</p>
   </div>
 </section>
+
+<script>
+  import { buildComfortPlan } from '../lib/comfort-plan.js';
+  const workbench = document.querySelector<HTMLElement>('.atlas-workbench');
+  if (workbench) {
+    const controls = workbench.querySelector<HTMLFieldSetElement>('[data-plan-controls]');
+    const area = workbench.querySelector<HTMLSelectElement>('[data-plan-area]');
+    const timing = workbench.querySelector<HTMLSelectElement>('[data-plan-timing]');
+    const hazard = workbench.querySelector<HTMLInputElement>('[data-plan-hazard]');
+    const panel = workbench.querySelector<HTMLElement>('.atlas-plan');
+    const heading = workbench.querySelector<HTMLElement>('[data-plan-heading]');
+    const summary = workbench.querySelector<HTMLElement>('[data-plan-summary]');
+    const next = workbench.querySelector<HTMLElement>('[data-plan-next]');
+    const note = workbench.querySelector<HTMLElement>('[data-plan-note]');
+    const actions = workbench.querySelector<HTMLElement>('[data-plan-actions]');
+    const outcome = workbench.querySelector<HTMLElement>('.outcome-body');
+    const title = workbench.querySelector<HTMLElement>('.outcome-title');
+    const choices = workbench.querySelectorAll<HTMLButtonElement>('[data-comfort]');
+    if (controls && area && timing && hazard && panel && heading && summary && next && note && actions) {
+      controls.disabled = false;
+      let concern = 'warm';
+      const update = () => {
+        const plan = buildComfortPlan({ concern, area: area.value, timing: timing.value, hazard: hazard.checked });
+        panel.dataset.planStatus = plan.status;
+        heading.textContent = plan.status === 'urgent_handoff' ? 'Get urgent help' : 'Your next step';
+        summary.textContent = plan.summary;
+        next.textContent = plan.next;
+        note.textContent = plan.note;
+        const urgent = plan.status === 'urgent_handoff';
+        actions.hidden = urgent;
+        if (outcome) outcome.hidden = urgent;
+        if (title) title.hidden = urgent;
+      };
+      choices.forEach(choice => choice.addEventListener('click', () => {
+        concern = choice.dataset.comfort || 'warm';
+        update();
+      }));
+      controls.addEventListener('change', update);
+      update();
+    }
+  }
+</script>
+<style>
+  .atlas-inputs{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+  .atlas-context{margin:0;padding:0;border:0;min-width:0}
+  .atlas-context legend{font-family:var(--heading);font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:700;letter-spacing:-.035em;margin:0 0 13px;color:var(--plum)}
+  .atlas-context-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .atlas-context-grid label{display:grid;gap:6px;font-size:.81rem;font-weight:700;color:var(--ink)}
+  .atlas-context-grid select{width:100%;min-width:0;padding:12px 8px;background:#fffefa;border:1px solid #aebdb5;border-radius:8px;color:var(--ink);font-size:.88rem;min-height:46px}
+  .atlas-hazard{display:flex;align-items:flex-start;gap:10px;font-size:.81rem;line-height:1.5;margin-top:17px;color:#4e5d58;cursor:pointer}
+  .atlas-hazard input{flex:none;margin:3px 0 0;accent-color:var(--teal);width:18px;height:18px}
+  .atlas-plan{color:#2e3c37;background:#f2f0e8;padding:clamp(17px,2.4vw,28px);margin-top:22px;border-radius:3px 15px 15px 3px;border-left:4px solid #b4d9bd;box-shadow:inset 0 1px 0 #fff}
+  .atlas-plan h4{font-family:var(--heading);font-size:1.25rem;letter-spacing:-.025em;line-height:1.15;margin:0 0 10px;font-weight:700;color:#30243b}
+  .atlas-plan p{font-size:.88rem;line-height:1.55;color:#434f48;margin:0 0 10px}
+  .atlas-plan .atlas-plan-summary{font-weight:700;color:#30243b}
+  .atlas-plan small{display:block;color:#49594d;font-size:.74rem;line-height:1.4}
+  .atlas-plan[data-plan-status="urgent_handoff"]{background:#fff0e5;border-left-color:#b94f30}
+  .atlas-actions[hidden],.outcome-body[hidden],.outcome-title[hidden]{display:none!important}
+  @media(max-width:760px){.atlas-inputs{gap:19px}.atlas-context-grid{gap:10px}.atlas-plan{margin-top:18px}}
+  @media(max-width:360px){.atlas-context-grid{grid-template-columns:1fr}}
+</style>
