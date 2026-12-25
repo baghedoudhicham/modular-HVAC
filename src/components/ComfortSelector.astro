@@ -84,6 +84,7 @@ const initialPlan = buildComfortPlan();
     const next = workbench.querySelector<HTMLElement>('[data-plan-next]');
     const note = workbench.querySelector<HTMLElement>('[data-plan-note]');
     const actions = workbench.querySelector<HTMLElement>('[data-plan-actions]');
+    const request = workbench.querySelector<HTMLAnchorElement>('.outcome-request');
     const outcome = workbench.querySelector<HTMLElement>('.outcome-body');
     const title = workbench.querySelector<HTMLElement>('.outcome-title');
     const choices = workbench.querySelectorAll<HTMLButtonElement>('[data-comfort]');
@@ -99,12 +100,16 @@ const initialPlan = buildComfortPlan();
         note.textContent = plan.note;
         const urgent = plan.status === 'urgent_handoff';
         actions.hidden = urgent;
+        if (request && plan.href) {
+          const prefix = location.pathname.startsWith('/modular-HVAC/') ? '/modular-HVAC' : '';
+          request.href = prefix + plan.href;
+        }
         if (outcome) outcome.hidden = urgent;
         if (title) title.hidden = urgent;
       };
       choices.forEach(choice => choice.addEventListener('click', () => {
         concern = choice.dataset.comfort || 'warm';
-        update();
+        queueMicrotask(update);
       }));
       controls.addEventListener('change', update);
       update();
