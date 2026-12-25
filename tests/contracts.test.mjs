@@ -154,7 +154,11 @@ test('Fontshare typography stays consistent across all Astro routes', async () =
 test('Cinematic hero is one semantic H1 with contextual CTAs and no decorative labels',async()=>{
  const hero=await read('../src/components/Hero.astro');
  assert.match(hero,/<h1 id="home-title">Make room/);
- assert.match(hero,/href="\/services\/"/);
+ assert.match(hero,/href="#comfort-selector">Find my next step/);
+ const atlas=await read('../src/components/ComfortSelector.astro');
+ assert.match(atlas,/id="comfort-selector"/);
+ assert.match(atlas,/data-plan-controls/);
+ assert.match(atlas,/data-plan-hazard/);
  assert.match(hero,/href="\/contact\/#request"/);
  assert.match(hero,/No bookings or quotes are submitted/);
  assert.doesNotMatch(hero,/SectionLabel|hero-paper-label|arrowUp|hero-kicker/);
